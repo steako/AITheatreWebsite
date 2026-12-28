@@ -1,0 +1,23 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://ai-theatre.com/",
+      "service-doc": [
+        {
+          "href": "https://ai-theatre.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://ai-theatre.com/llms.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://ai-theatre.com/sitemap.xml",
+          "type": "application/xml"
+        }
+      ]
+    }
+  ]
+}

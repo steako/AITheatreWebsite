@@ -1,0 +1,8 @@
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </llms.txt>; rel="service-doc"; type="text/markdown"
+
+/en/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </llms.txt>; rel="service-doc"; type="text/markdown"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
