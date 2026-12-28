@@ -108,19 +108,24 @@ const photos = isEn
       </p>
     </div>
 
-    <!-- Featured Reference: ESSEC Business School & Financial Times (3 real visuals) -->
+    <!-- Featured Reference: ESSEC Business School & Financial Times (3 ESSEC photos + FT quote) -->
     <article class="mt-10 overflow-hidden rounded-sm border border-spotlight/30 bg-stage-surface">
-      <div class="flex flex-col justify-between gap-5 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-end">
-        <div class="max-w-3xl">
-          <span class="inline-flex w-fit items-center rounded-sm border border-spotlight/35 bg-spotlight/10 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-spotlight uppercase">
-            Financial Times Feature
-          </span>
+      <div class="grid grid-cols-1 gap-6 border-b border-white/[0.08] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex w-fit items-center rounded-sm border border-spotlight/35 bg-spotlight/10 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-spotlight uppercase">
+              Financial Times Feature
+            </span>
+            <p class="font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase">
+              {isEn ? 'Aug 2026 · FT Feature Dec 2026' : 'Aug. 2026 · FT Feature Dez. 2026'}
+            </p>
+          </div>
           <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-stage-text sm:text-3xl">
             {isEn
               ? 'ESSEC Business School — AI as a Hybrid Leader'
               : 'ESSEC Business School — KI als hybride Führungskraft'}
           </h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
+          <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
             {isEn ? (
               <>
                 Interactive performance and live experiment during Noha El Attar’s Executive BrAIn
@@ -140,12 +145,49 @@ const photos = isEn
             )}
           </p>
         </div>
-        <p class="shrink-0 font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase">
-          {isEn ? 'Aug 2026 · FT Feature Dec 2026' : 'Aug. 2026 · FT Feature Dez. 2026'}
-        </p>
+
+        <figure class="group mx-auto flex w-full max-w-[260px] flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#FFF1E5] transition-colors duration-300 hover:border-spotlight/40 lg:col-span-4 lg:mr-0 lg:ml-auto lg:max-w-[240px]">
+          <div class="flex items-center justify-center overflow-hidden p-2">
+            <img
+              src="/images/gallery/financial-times-feature.webp"
+              alt={isEn
+                ? 'Excerpt from the Financial Times article featuring AI Theatre at ESSEC Business School'
+                : 'Auszug aus dem Financial Times Artikel über die AI Theatre Performance im ESSEC Seminar von Noha El Attar'}
+              width="490"
+              height="727"
+              class="max-h-[280px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="flex items-center border-t border-white/[0.08] bg-stage-bg px-4 py-3 font-mono text-[11px] text-stage-muted">
+            {isEn ? 'Financial Times · Quote Noha El Attar' : 'Financial Times · Zitat Noha El Attar'}
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-[1.5fr_1.5fr_0.75fr] lg:items-stretch">
+      <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 md:grid-cols-3">
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg transition-colors duration-300 hover:border-spotlight/40">
+          <div class="relative aspect-[3/2] w-full overflow-hidden bg-stage-bg">
+            <img
+              src="/images/gallery/essec-action.webp"
+              alt={isEn
+                ? 'Stage action during the AI Theatre performance at ESSEC Business School with Prof. Dr. Ralf Wetzel and ensemble during the Executive BrAIn Seminar'
+                : 'Bühnen-Action bei der AI Theatre Performance an der ESSEC Business School mit Prof. Dr. Ralf Wetzel und Ensemble im Executive BrAIn Seminar'}
+              width="1400"
+              height="935"
+              class="h-full w-full object-contain"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="flex flex-1 items-center border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
+            {isEn
+              ? 'Stage action at ESSEC · Live improvisation'
+              : 'Bühnen-Action bei ESSEC · Improvisation live im Raum'}
+          </figcaption>
+        </figure>
+
         <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg transition-colors duration-300 hover:border-spotlight/40">
           <div class="relative aspect-[3/2] w-full overflow-hidden bg-stage-bg">
             <img
@@ -185,25 +227,6 @@ const photos = isEn
             {isEn
               ? 'Executive BrAIn Seminar · 26–28 Aug 2026'
               : 'Executive BrAIn Seminar · 26.–28.08.2026'}
-          </figcaption>
-        </figure>
-
-        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#FFF1E5] transition-colors duration-300 hover:border-spotlight/40">
-          <div class="relative flex flex-1 items-center justify-center overflow-hidden p-2">
-            <img
-              src="/images/gallery/financial-times-feature.webp"
-              alt={isEn
-                ? 'Excerpt from the Financial Times article featuring AI Theatre at ESSEC Business School'
-                : 'Auszug aus dem Financial Times Artikel über die AI Theatre Performance im ESSEC Seminar von Noha El Attar'}
-              width="490"
-              height="727"
-              class="max-h-[360px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:w-full lg:max-h-none lg:p-2"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <figcaption class="flex items-center border-t border-white/[0.08] bg-stage-bg px-4 py-3 font-mono text-[11px] text-stage-muted">
-            {isEn ? 'Financial Times · Quote Noha El Attar' : 'Financial Times · Zitat Noha El Attar'}
           </figcaption>
         </figure>
       </div>
