@@ -1,0 +1,295 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const corporateModules = isEn
+  ? [
+      {
+        title: 'Interactive AI Keynote & Live Show (~45 min)',
+        description:
+          'The AI performs live as a real dialogue and scene partner on your conference stage — exploring leadership with AI, decision-making, automation bias, or human-AI collaboration.',
+      },
+      {
+        title: 'Leadership Labs & Executive Workshops (also with zero stage)',
+        description:
+          'In a safe seminar room, leaders and teams test their own use cases, dilemmas, and hybrid collaboration directly in conversation with the customized AI Stage Agent.',
+      },
+      {
+        title: 'AI Immersion & Reflection',
+        description:
+          'Hands-on exercises that make the mechanics, boundaries, and dynamics of AI physically and mentally tangible — including moderated meta-reflection for real-world AI literacy.',
+      },
+    ]
+  : [
+      {
+        title: 'Interaktive KI-Keynote & Live-Show (ca. 45 Min.)',
+        description:
+          'Die KI agiert live als realer Dialog- und Spielpartner auf der Konferenzbühne — z. B. zu Führung mit KI, Entscheidungsfindung, Automation Bias oder Human-AI Collaboration.',
+      },
+      {
+        title: 'Leadership Labs & Executive Workshops (auch komplett ohne Bühne)',
+        description:
+          'Im geschützten Seminarraum erproben Führungskräfte und Teams eigene Use Cases, Dilemmata und hybride Zusammenarbeit direkt im Gespräch mit dem individuell konfigurierten AI Stage Agent.',
+      },
+      {
+        title: 'AI Immersion & Reflexion',
+        description:
+          'Spielerische Übungen machen Funktionsweisen, Grenzen und Dynamiken von KI körperlich und mental greifbar — inklusive moderierter Meta-Reflexion und Transfer für AI Literacy im Arbeitsalltag.',
+      },
+    ];
+
+const cultureHighlights = isEn
+  ? [
+      'Theatrical Turing tests and reverse Turing tests for theatres, cultural venues, and festivals across DACH and Europe',
+      'Post-show discussions bringing together performers, audiences, and guest researchers',
+      'Proven collaboration with Kultur einer Digitalstadt e.V., Theater Moller Haus, hessian.AI & Impronale',
+      'Compact setup — adaptable for studio, conference, and main stages',
+    ]
+  : [
+      'Theatrale Turing-Tests und Reverse-Turing-Tests für Theaterbühnen, Kulturhäuser und Festivals im DACH-Raum',
+      'Im anschließenden Gespräch treffen Netzwerk, Publikum und Gast-Expert:innen aus Forschung und Ethik aufeinander',
+      'Langjährige Praxis u. a. mit Kultur einer Digitalstadt e.V., Theater Moller Haus, hessian.AI & Impronale',
+      'Kompaktes Setup — flexibel auf Studio-, Konferenz- und Hauptbühnen einsetzbar',
+    ];
+
+const scenarios = isEn
+  ? [
+      { label: 'AI as a hybrid leader', context: 'Role clarity, delegation & trust in teams' },
+      { label: 'Critical sparring partner', context: 'Testing decision dilemmas & automation bias' },
+      { label: 'Negotiation & dialogue partner', context: 'Industry scenarios with multiple speakers' },
+      { label: 'Reverse Turing Test', context: 'What remains unmistakably human?' },
+    ]
+  : [
+      { label: 'KI als hybride Führungskraft', context: 'Rollenklärung, Delegation & Vertrauen im Team' },
+      { label: 'Kritischer Sparringspartner', context: 'Entscheidungsdilemmata & Automation Bias testen' },
+      { label: 'Verhandlungs- & Dialogpartner', context: 'Branchen-Szenarien mit mehreren Sprechenden' },
+      { label: 'Reverse-Turing-Test', context: 'Was bleibt unverwechselbar menschlich?' },
+    ];
+---
+
+<section id="formate" class="border-b border-white/[0.08] py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+        {isEn ? '02 / FORMATS' : '02 / FORMATE'}
+      </p>
+      <h2
+        class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl lg:text-[2.75rem]"
+      >
+        {isEn ? 'With a stage. And without a stage.' : 'Mit Bühne. Und ohne Bühne.'}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-stage-muted sm:text-lg">
+        {isEn
+          ? 'From a major conference opening to an intimate Leadership Lab in your seminar room: every format is tailored to your questions, industry, and group size.'
+          : 'Vom großen Konferenz-Opening bis zum kompakten Leadership Lab im Seminarraum: Jedes Format wird passgenau auf Ihre Fragestellung, Branche und Teamgröße zugeschnitten.'}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- B2B / Corporate Card -->
+      <article class="flex h-full flex-col justify-between rounded-sm border border-white/[0.08] bg-stage-surface p-8 sm:p-10">
+        <div>
+          <div class="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <span class="font-mono text-xs tracking-[0.18em] text-spotlight uppercase">
+              {isEn ? 'B2B · ON STAGE & IN SEMINAR ROOMS' : 'B2B · MIT BÜHNE & IM SEMINARRAUM'}
+            </span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold tracking-tight text-stage-text sm:text-3xl">
+            {isEn
+              ? 'Corporate Keynotes, Leadership Labs & AI Experiments'
+              : 'Corporate Keynotes, Leadership Labs & KI-Experimente'}
+          </h3>
+
+          <p class="mt-4 text-sm leading-relaxed text-stage-muted sm:text-base">
+            {isEn
+              ? 'For leadership offsites, AI transformation kick-offs, and executive education. We make hybrid team dynamics, automation bias, and critical AI reflection directly tangible in the room.'
+              : 'Für Führungskräftetagungen, KI-Transformation, Kick-offs und Weiterbildungen. Wir machen hybride Teamdynamiken, Automation Bias und kritische KI-Reflexion direkt im Raum erlebbar — maßgeschneidert auf Ihre Praxis.'}
+          </p>
+
+          <ul class="mt-8 space-y-5">
+            {
+              corporateModules.map((mod) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-spotlight"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p class="text-sm font-semibold text-stage-text sm:text-[0.95rem]">
+                      {mod.title}
+                    </p>
+                    <p class="mt-1 text-sm leading-relaxed text-stage-muted">
+                      {mod.description}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="mt-10 pt-2">
+          <a
+            href="#kontakt"
+            data-inquiry-topic="corporate"
+            class="inline-flex items-center gap-2 rounded-sm bg-spotlight px-5 py-3 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
+          >
+            <span>{isEn ? 'Send corporate inquiry' : 'Corporate-Anfrage senden'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Culture / Science Card -->
+      <article class="flex h-full flex-col justify-between rounded-sm border border-white/[0.08] bg-stage-surface p-8 sm:p-10">
+        <div>
+          <div class="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <span class="font-mono text-xs tracking-[0.18em] text-spotlight uppercase">
+              {isEn ? 'CULTURE · SCIENCE · FESTIVALS' : 'KULTUR · WISSENSCHAFT · FESTIVALS'}
+            </span>
+          </div>
+
+          <h3 class="mt-6 font-display text-2xl font-bold tracking-tight text-stage-text sm:text-3xl">
+            {isEn
+              ? 'Public Shows, Festivals & Science'
+              : 'Öffentliche Shows, Festivals & Wissenschaft'}
+          </h3>
+
+          <p class="mt-4 text-sm leading-relaxed text-stage-muted sm:text-base">
+            {isEn
+              ? 'For theatres, cultural houses, science festivals, and universities. Our “theatrical Turing tests” turn the stage into an open live lab between art, ethics, and current AI research.'
+              : 'Für Theaterbühnen, Kulturhäuser, Wissenschaftsfestivals und Hochschulen. In unseren „theatralen Turing-Tests“ wird die Bühne zum offenen Live-Labor zwischen Kunst, Ethik und aktueller KI-Forschung.'}
+          </p>
+
+          <ul class="mt-8 space-y-3.5">
+            {
+              cultureHighlights.map((item) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-stage-text/90">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-spotlight"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="mt-10 pt-2">
+          <a
+            href="#termine"
+            class="inline-flex items-center gap-2 rounded-sm border border-white/20 px-5 py-3 text-sm font-semibold text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
+          >
+            <span>{isEn ? 'View upcoming dates' : 'Aktuelle Termine ansehen'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Custom AI Stage Agent Scenarios + Collapsible Tech-Rider -->
+    <div class="mt-6 rounded-sm border border-spotlight/25 bg-stage-surface/70 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[11px] tracking-[0.2em] text-spotlight uppercase">
+            {isEn ? 'CUSTOM AI STAGE AGENT // USE CASES' : 'CUSTOM AI STAGE AGENT // ANWENDUNGSSZENARIEN'}
+          </p>
+          <h3 class="mt-2 font-display text-xl font-semibold text-stage-text sm:text-2xl">
+            {isEn
+              ? 'True multi-speaker live AI tailored to your challenge'
+              : 'Echte Multi-Speaker-Live-KI für Ihre Fragestellung'}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
+            {isEn ? (
+              <>
+                Our custom-built <strong class="font-medium text-stage-text">AI Stage Agent</strong>{' '}
+                handles conversations with <strong class="font-medium text-stage-text">multiple people speaking simultaneously</strong>{' '}
+                in the room — configurable live in persona, role, domain context, language (English/German), and guardrails.
+              </>
+            ) : (
+              <>
+                Unser eigens entwickelter <strong class="font-medium text-stage-text">AI Stage Agent</strong>{' '}
+                verarbeitet Gespräche mit <strong class="font-medium text-stage-text">mehreren gleichzeitig sprechenden Menschen</strong>{' '}
+                im Raum — live konfigurierbar in Persona, Rollenverständnis, Fachkontext, Sprache
+                (Deutsch/Englisch) und Leitplanken.
+              </>
+            )}
+          </p>
+        </div>
+        <a
+          href="#kontakt"
+          data-inquiry-topic="stage-agent"
+          class="inline-flex shrink-0 items-center gap-2 rounded-sm border border-spotlight/50 px-5 py-3 font-mono text-xs font-medium tracking-[0.14em] text-spotlight uppercase transition-colors hover:bg-spotlight hover:text-stage-bg"
+        >
+          <span>{isEn ? 'Discuss scenario' : 'Szenario besprechen'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          scenarios.map((scenario) => (
+            <div class="rounded-sm border border-white/[0.08] bg-stage-bg/60 px-4 py-3.5">
+              <p class="font-display text-sm font-semibold text-stage-text">
+                {scenario.label}
+              </p>
+              <p class="mt-1 text-xs leading-relaxed text-stage-muted">
+                {scenario.context}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <details class="group mt-6 border-t border-white/[0.08] pt-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs tracking-[0.14em] text-stage-muted uppercase transition-colors hover:text-stage-text [&::-webkit-details-marker]:hidden">
+          <span>
+            {isEn
+              ? 'Technical requirements / compact tech rider'
+              : 'Technische Anforderungen / kompakter Tech-Rider'}
+          </span>
+          <span
+            class="text-base leading-none text-spotlight transition-transform duration-200 group-open:rotate-45"
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </summary>
+        <div class="mt-4 grid grid-cols-1 gap-4 text-sm leading-relaxed text-stage-muted md:grid-cols-2">
+          <div class="rounded-sm border border-white/[0.06] bg-stage-bg/50 p-4">
+            <p class="font-mono text-[11px] tracking-[0.14em] text-spotlight uppercase">
+              {isEn
+                ? 'Leadership Labs & Workshops (no stage)'
+                : 'Leadership Labs & Workshops (ohne Bühne)'}
+            </p>
+            <p class="mt-2">
+              {isEn
+                ? 'No stage tech required: a standard seminar or meeting room with a screen or projector and audio is completely sufficient.'
+                : 'Keine Bühnentechnik nötig: Ein normaler Seminar- oder Tagungsraum mit Bildschirm bzw. Beamer und Ton reicht vollständig aus.'}
+            </p>
+          </div>
+          <div class="rounded-sm border border-white/[0.06] bg-stage-bg/50 p-4">
+            <p class="font-mono text-[11px] tracking-[0.14em] text-spotlight uppercase">
+              {isEn
+                ? 'Stage Shows & Conference Keynotes'
+                : 'Bühnen-Shows & Konferenz-Keynotes'}
+            </p>
+            <p class="mt-2">
+              {isEn
+                ? 'Wireless headsets per performer, one handheld microphone for audience contributions, plus HDMI and 3.5 mm audio connection for the AI Stage Agent (guitar DI box and monitor if live music is included).'
+                : 'Funk-Headsets je spielender Person, ein Handmikrofon für Publikumsbeiträge sowie HDMI- und 3,5-mm-Klinkenanschluss für den AI Stage Agent (bei Live-Musik zusätzlich Gitarren-DI-Box und Monitor).'}
+            </p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

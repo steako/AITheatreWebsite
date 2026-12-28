@@ -1,0 +1,177 @@
+---
+import type { Lang } from '../data/ensemble';
+import { getUpcomingEvents, getPastEvents, getFormatTopics } from '../data/events';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const upcomingEvents = getUpcomingEvents(lang);
+const pastEvents = getPastEvents(lang);
+const formatTopics = getFormatTopics(lang);
+---
+
+<section id="termine" class="border-b border-white/[0.08] py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <!-- Upcoming Events -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+          {isEn ? '03 / DATES & ARCHIVE' : '03 / TERMINE'}
+        </p>
+        <h2
+          class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl lg:text-[2.75rem]"
+        >
+          {isEn ? 'Upcoming Date & Archive' : 'Nächster Termin & Archiv'}
+        </h2>
+      </div>
+      <p class="font-mono text-xs tracking-[0.14em] text-stage-muted uppercase">
+        {isEn ? 'LIVE SHOWS & TURING TESTS' : 'LIVE-SHOWS & TURING TESTS'}
+      </p>
+    </div>
+
+    <!-- Upcoming Highlight Row -->
+    <div class="mt-10">
+      <p class="mb-3 font-mono text-[11px] tracking-[0.18em] text-spotlight uppercase">
+        {isEn ? '• UPCOMING' : '• KOMMEND'}
+      </p>
+      <div class="divide-y divide-white/[0.08] rounded-sm border border-spotlight/30 bg-stage-surface">
+        {
+          upcomingEvents.map((event) => (
+            <article class="group grid grid-cols-1 items-center gap-4 p-6 md:grid-cols-12 md:px-7">
+              <div class="md:col-span-2">
+                <div class="font-mono text-sm font-medium text-spotlight">{event.date}</div>
+                {event.time && (
+                  <div class="mt-0.5 font-mono text-xs text-stage-muted">
+                    {event.time}{isEn ? '' : ' Uhr'}
+                  </div>
+                )}
+              </div>
+
+              <div class="md:col-span-5">
+                <h3 class="font-display text-lg font-semibold text-stage-text">
+                  {event.title}
+                </h3>
+                <p class="mt-0.5 text-sm text-stage-muted">
+                  {event.city} · {event.venue}
+                </p>
+                {event.cooperation && (
+                  <p class="mt-1 font-mono text-[11px] text-stage-muted/80">
+                    {event.cooperation}
+                  </p>
+                )}
+              </div>
+
+              <div class="md:col-span-2">
+                <span class="inline-flex items-center rounded-sm border border-spotlight/30 bg-spotlight/10 px-2.5 py-1 font-mono text-[11px] tracking-[0.1em] text-spotlight uppercase">
+                  {event.format}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-start gap-2 md:col-span-3 md:items-end">
+                {event.ctaHref && event.ctaLabel && (
+                  <a
+                    href={event.ctaHref}
+                    data-inquiry-topic={event.inquiryTopic}
+                    class="inline-flex items-center gap-1.5 rounded-sm bg-spotlight px-4 py-2.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
+                  >
+                    <span>{event.ctaLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                {event.externalUrl && event.externalLabel && (
+                  <a
+                    href={event.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.1em] text-stage-muted transition-colors hover:text-spotlight"
+                  >
+                    <span>{event.externalLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Past Events Archive -->
+    <div class="mt-14">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p class="font-mono text-[11px] tracking-[0.18em] text-stage-muted uppercase">
+          {isEn ? 'PAST EVENTS (2023–2026)' : 'VERGANGENE TERMINE (2023–2026)'}
+        </p>
+      </div>
+
+      <div
+        class="hidden grid-cols-12 gap-4 border-t border-white/[0.08] py-3.5 font-mono text-[11px] tracking-[0.18em] text-stage-muted uppercase md:grid"
+        aria-hidden="true"
+      >
+        <div class="col-span-2">{isEn ? 'Date' : 'Datum'}</div>
+        <div class="col-span-4">{isEn ? 'Title & Context' : 'Titel & Kontext'}</div>
+        <div class="col-span-3">{isEn ? 'City / Venue' : 'Ort / Spielstätte'}</div>
+        <div class="col-span-3 text-right">{isEn ? 'Format' : 'Format'}</div>
+      </div>
+
+      <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {
+          pastEvents.map((event) => (
+            <article class="grid grid-cols-1 items-start gap-2.5 py-5 transition-colors duration-200 hover:bg-stage-surface/50 md:grid-cols-12 md:items-center md:gap-4 md:px-2">
+              <div class="font-mono text-sm text-stage-muted md:col-span-2">
+                {event.date}
+              </div>
+
+              <div class="md:col-span-4">
+                <h3 class="font-display text-base font-semibold text-stage-text">
+                  {event.title}
+                </h3>
+                {event.cooperation && (
+                  <p class="mt-0.5 text-xs leading-relaxed text-stage-muted">
+                    {event.cooperation}
+                  </p>
+                )}
+              </div>
+
+              <div class="text-sm text-stage-muted md:col-span-3">
+                <span class="text-stage-text/90">{event.city}</span> · {event.venue}
+              </div>
+
+              <div class="md:col-span-3 md:text-right">
+                <span class="inline-flex items-center rounded-sm border border-white/[0.1] bg-stage-surface px-2.5 py-1 font-mono text-[11px] tracking-[0.1em] text-stage-muted uppercase">
+                  {event.format}
+                </span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Previous Turing Test Topics -->
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1 font-mono text-[11px] tracking-[0.16em] text-stage-muted uppercase">
+          {isEn ? 'Tested questions:' : 'Getestete Fragen:'}
+        </span>
+        {
+          formatTopics.map((topic) => (
+            <span class="rounded-sm border border-white/[0.07] bg-stage-surface/60 px-2.5 py-1 font-mono text-[11px] text-stage-muted">
+              {topic}
+            </span>
+          ))
+        }
+      </div>
+      <a
+        href="#kontakt"
+        data-inquiry-topic="corporate"
+        class="shrink-0 font-mono text-xs tracking-[0.16em] text-spotlight uppercase transition-colors hover:text-spotlight-hover"
+      >
+        {isEn ? 'Request custom date →' : 'Wunschtermin anfragen →'}
+      </a>
+    </div>
+  </div>
+</section>

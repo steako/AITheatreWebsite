@@ -1,0 +1,158 @@
+---
+import type { Lang } from '../data/ensemble';
+import { getNetworkMembers } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const networkMembers = getNetworkMembers(lang);
+---
+
+<section id="ensemble" class="border-b border-white/[0.08] py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <!-- Section Heading & Editorial About Block -->
+    <div id="ueber-uns" class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+          {isEn ? '04 / ENSEMBLE & NETWORK' : '04 / ENSEMBLE & NETZWERK'}
+        </p>
+        <h2
+          class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl lg:text-[2.75rem]"
+        >
+          {isEn ? 'The people behind the experiment' : 'Die Menschen hinter dem Experiment'}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-base leading-relaxed text-stage-muted">
+          {isEn ? (
+            <>
+              Led by <strong class="font-medium text-stage-text">Stefan Kollmeier</strong>, AI
+              Theatre performs with an established ensemble of independent artists across acting,
+              live music, theatre pedagogy, psychology, organizational research, and facilitation —
+              cast to fit your stage or seminar room.
+            </>
+          ) : (
+            <>
+              Unter der Leitung von{' '}
+              <strong class="font-medium text-stage-text">Stefan Kollmeier</strong> spielt AI
+              Theatre je nach Format mit einem gewachsenen Ensemble freier Künstler:innen aus
+              Schauspiel, Live-Musik, Theaterpädagogik, Psychologie, Organisationsforschung und
+              Moderation — passend besetzt für Ihre Bühne oder Ihren Seminarraum.
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+
+    <!-- Symmetric 4x2 Equal-Weight Ensemble Grid (7 profiles + 1 extended network card) -->
+    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {
+        networkMembers.map((member) => (
+          <article class="group flex h-full flex-col">
+            <div class="relative aspect-square w-full overflow-hidden rounded-sm border border-white/[0.08] bg-stage-surface">
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={member.imageAlt}
+                  width="640"
+                  height="640"
+                  class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div
+                  class="relative flex h-full w-full flex-col items-center justify-center bg-stage-surface"
+                  role="img"
+                  aria-label={member.imageAlt}
+                >
+                  <span
+                    class="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/20"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/20"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/20"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/20"
+                    aria-hidden="true"
+                  />
+                  <span class="font-display text-5xl font-semibold tracking-tight text-spotlight/80">
+                    {member.initials}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-5 flex flex-1 flex-col">
+              <h3 class="font-display text-xl font-semibold tracking-tight text-stage-text">
+                {member.name}
+              </h3>
+              <p class="mt-1 font-mono text-[11px] tracking-[0.12em] text-spotlight uppercase">
+                {member.role}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-stage-muted">
+                {member.bio}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+
+      <!-- 8th Card: Representative Extended Ensemble Network -->
+      <article class="group flex h-full flex-col">
+        <div
+          class="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-sm border border-dashed border-white/20 bg-stage-surface/40 transition-colors duration-200 group-hover:border-spotlight/40"
+          aria-hidden="true"
+        >
+          <span
+            class="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-spotlight/40"
+          />
+          <span
+            class="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-spotlight/40"
+          />
+          <span
+            class="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-spotlight/40"
+          />
+          <span
+            class="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-spotlight/40"
+          />
+          <span class="font-display text-5xl font-light text-spotlight/75">+</span>
+          <span class="mt-3 font-mono text-[11px] tracking-[0.2em] text-stage-muted uppercase">
+            {isEn ? 'NETWORK' : 'NETZWERK'}
+          </span>
+        </div>
+
+        <div class="mt-5 flex flex-1 flex-col">
+          <h3 class="font-display text-xl font-semibold tracking-tight text-stage-text">
+            {isEn ? '… & more performers' : '… & weitere Spieler:innen'}
+          </h3>
+          <p class="mt-1 font-mono text-[11px] tracking-[0.12em] text-spotlight uppercase">
+            {isEn ? 'Extended Ensemble Network' : 'Erweitertes Ensemble-Netzwerk'}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-stage-muted">
+            {isEn
+              ? 'Depending on language, location, and format, additional experienced improv performers, musicians, and facilitators from our network join the cast.'
+              : 'Je nach Sprache, Ort und Format erweitern weitere erfahrene Improvisationsspieler:innen, Musiker:innen und Moderator:innen aus unserem Netzwerk die Besetzung.'}
+          </p>
+          <a
+            href="#kontakt"
+            data-inquiry-topic="corporate"
+            class="mt-4 inline-flex w-fit items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-spotlight uppercase transition-colors hover:text-spotlight-hover"
+          >
+            <span>{isEn ? 'Inquire about cast' : 'Besetzung anfragen'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

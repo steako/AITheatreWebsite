@@ -1,0 +1,208 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const base = isEn ? '/en/' : '/';
+
+const navLinks = isEn
+  ? [
+      { label: 'Concept', href: `${base}#konzept` },
+      { label: 'Formats', href: `${base}#formate` },
+      { label: 'Dates', href: `${base}#termine` },
+      { label: 'Ensemble', href: `${base}#ensemble` },
+      { label: 'FAQ', href: `${base}#faq` },
+    ]
+  : [
+      { label: 'Konzept', href: `${base}#konzept` },
+      { label: 'Formate', href: `${base}#formate` },
+      { label: 'Termine', href: `${base}#termine` },
+      { label: 'Ensemble', href: `${base}#ensemble` },
+      { label: 'FAQ', href: `${base}#faq` },
+    ];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-white/[0.08] bg-stage-bg/90 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
+    <!-- Left: Original Logo + Wordmark -->
+    <a
+      href={base}
+      class="group flex shrink-0 items-center gap-3 text-stage-text transition-opacity hover:opacity-90"
+      aria-label={isEn ? 'AI Theatre Home' : 'AI Theatre Startseite'}
+    >
+      <img
+        src="/images/ai-theatre-logo.jpg"
+        alt="AI Theatre Logo"
+        width="36"
+        height="36"
+        class="h-9 w-9 rounded-sm border border-white/10 bg-[#050507] object-contain"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="font-display text-lg font-semibold tracking-tight whitespace-nowrap">
+        AI Theatre
+      </span>
+    </a>
+
+    <!-- Center: Desktop Navigation -->
+    <nav
+      aria-label={isEn ? 'Main navigation' : 'Hauptnavigation'}
+      class="hidden md:flex md:items-center md:gap-7 lg:gap-9"
+    >
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-stage-muted transition-colors duration-200 hover:text-stage-text"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Right: Language Switcher + CTA + Mobile Toggle -->
+    <div class="flex items-center gap-3">
+      <div
+        class="hidden items-center gap-1.5 rounded-sm border border-white/[0.1] px-2.5 py-1.5 font-mono text-[11px] tracking-[0.12em] sm:inline-flex"
+        role="group"
+        aria-label={isEn ? 'Language switcher' : 'Sprachauswahl'}
+      >
+        <a
+          href="/"
+          class={!isEn ? 'font-semibold text-spotlight' : 'text-stage-muted transition-colors hover:text-stage-text'}
+          aria-current={!isEn ? 'page' : undefined}
+        >
+          DE
+        </a>
+        <span class="text-white/20" aria-hidden="true">|</span>
+        <a
+          href="/en/"
+          class={isEn ? 'font-semibold text-spotlight' : 'text-stage-muted transition-colors hover:text-stage-text'}
+          aria-current={isEn ? 'page' : undefined}
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        href={`${base}#kontakt`}
+        class="hidden rounded-sm bg-spotlight px-4 py-2.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover sm:inline-flex sm:items-center sm:whitespace-nowrap"
+      >
+        {isEn ? 'Book / Inquire' : 'Anfragen / Buchen'}
+      </a>
+
+      <button
+        id="mobile-menu-button"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.12] text-stage-text transition-colors hover:border-spotlight hover:text-spotlight md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={isEn ? 'Open menu' : 'Menü öffnen'}
+      >
+        <svg
+          id="mobile-menu-icon-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="square"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          id="mobile-menu-icon-close"
+          class="hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="square"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-white/[0.08] bg-stage-bg md:hidden"
+    aria-label={isEn ? 'Mobile navigation' : 'Mobile Navigation'}
+  >
+    <nav class="mx-auto flex max-w-7xl flex-col px-6 py-5">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-nav-link border-b border-white/[0.06] py-3.5 text-base font-medium text-stage-text transition-colors hover:text-spotlight"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="mt-4 flex items-center gap-3 font-mono text-xs tracking-[0.14em]">
+        <a
+          href="/"
+          class={!isEn ? 'font-semibold text-spotlight' : 'text-stage-muted hover:text-stage-text'}
+        >
+          DEUTSCH
+        </a>
+        <span class="text-white/20" aria-hidden="true">/</span>
+        <a
+          href="/en/"
+          class={isEn ? 'font-semibold text-spotlight' : 'text-stage-muted hover:text-stage-text'}
+        >
+          ENGLISH
+        </a>
+      </div>
+      <a
+        href={`${base}#kontakt`}
+        class="mobile-nav-link mt-5 inline-flex w-full items-center justify-center rounded-sm bg-spotlight px-5 py-3 text-sm font-semibold text-stage-bg transition-colors hover:bg-spotlight-hover"
+      >
+        {isEn ? 'Book / Inquire' : 'Anfragen / Buchen'}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function setMenuOpen(open: boolean) {
+    if (!button || !menu || !iconOpen || !iconClose) return;
+    button.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  button?.addEventListener('click', () => {
+    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+</script>

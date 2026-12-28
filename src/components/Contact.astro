@@ -1,0 +1,444 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const topics = isEn
+  ? [
+      {
+        id: 'corporate',
+        label: 'Corporate Keynote / Leadership Lab',
+        subject: 'Corporate Keynote / Leadership Lab Inquiry — AI Theatre',
+        template:
+          'Hello Stefan,\n\nWe are interested in an interactive AI keynote or AI Leadership Lab for our organization.\n\nApproximate group size & occasion:\n\nBest regards,',
+      },
+      {
+        id: 'tickets',
+        label: 'Tickets 18 Mar 2027',
+        subject: 'Ticket / Info Request — Kann es Liebe sein? (18 Mar 2027)',
+        template:
+          'Hello AI Theatre team,\n\nI would like to request tickets / details for "Kann es Liebe sein? – An AI Love Affair" on 18 March 2027 at Theater Moller Haus, Darmstadt.\n\nNumber of seats:\n\nBest regards,',
+      },
+      {
+        id: 'stage-agent',
+        label: 'AI Stage Agent / Live AI',
+        subject: 'AI Stage Agent / Custom Live AI Experiment Inquiry',
+        template:
+          'Hello Stefan,\n\nWe would like to discuss a customized live AI experiment with your Multi-Speaker AI Stage Agent.\n\nTopic / scenario idea:\n\nBest regards,',
+      },
+      {
+        id: 'festival',
+        label: 'Festival / Guest Show',
+        subject: 'Festival / Guest Performance Inquiry — AI Theatre',
+        template:
+          'Hello Stefan,\n\nWe would like to invite AI Theatre for a public show, university event, or festival performance.\n\nVenue / audience:\n\nBest regards,',
+      },
+    ]
+  : [
+      {
+        id: 'corporate',
+        label: 'Corporate Keynote / Leadership Lab',
+        subject: 'Anfrage Corporate Keynote / Leadership Lab — AI Theatre',
+        template:
+          'Hallo Stefan,\n\nwir interessieren uns für eine interaktive KI-Keynote oder ein AI Leadership Lab.\n\nAnlass & ungefähre Gruppengröße:\n\nViele Grüße',
+      },
+      {
+        id: 'tickets',
+        label: 'Tickets 18.03.2027',
+        subject: 'Ticket- / Infoanfrage — Kann es Liebe sein? (18.03.2027)',
+        template:
+          'Hallo AI Theatre-Team,\n\nich möchte gerne Infos bzw. Tickets für „Kann es Liebe sein? – Eine KI Love Affair“ am 18.03.2027 (20:00 Uhr, Theater Moller Haus, Darmstadt) anfragen.\n\nGewünschte Platzanzahl:\n\nViele Grüße',
+      },
+      {
+        id: 'stage-agent',
+        label: 'AI Stage Agent / Live-KI',
+        subject: 'Anfrage AI Stage Agent / individuelles Live-KI-Experiment',
+        template:
+          'Hallo Stefan,\n\nwir möchten ein maßgeschneidertes Live-KI-Experiment mit dem Multi-Speaker AI Stage Agent besprechen.\n\nThema / Szenario-Idee:\n\nViele Grüße',
+      },
+      {
+        id: 'festival',
+        label: 'Festival / Gastspiel',
+        subject: 'Gastspiel- / Festivalanfrage — AI Theatre',
+        template:
+          'Hallo Stefan,\n\nwir möchten AI Theatre für eine öffentliche Show, ein Hochschul-Format oder ein Festival-Gastspiel anfragen.\n\nSpielstätte / Publikum:\n\nViele Grüße',
+      },
+    ];
+
+const initialTopic = topics[0];
+const initialMailto = `mailto:kontakt@ai-theatre.com?subject=${encodeURIComponent(initialTopic.subject)}&body=${encodeURIComponent(initialTopic.template)}`;
+const initialGmail = `https://mail.google.com/mail/?view=cm&fs=1&to=kontakt@ai-theatre.com&su=${encodeURIComponent(initialTopic.subject)}&body=${encodeURIComponent(initialTopic.template)}`;
+---
+
+<section
+  id="kontakt"
+  class="py-20 sm:py-28"
+  data-contact-lang={lang}
+  data-topics={JSON.stringify(topics)}
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="rounded-sm border border-white/[0.08] bg-stage-surface p-8 sm:p-12 lg:p-14">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <!-- Left: Interactive Zero-Backend Inquiry Composer -->
+        <div class="lg:col-span-8">
+          <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+            {isEn ? '06 / CONTACT & BOOKING' : '06 / KONTAKT & BUCHUNG'}
+          </p>
+          <h2
+            class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl lg:text-[2.5rem]"
+          >
+            {isEn ? 'Booking, Tickets & Inquiries' : 'Buchung, Tickets & Anfragen'}
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-stage-muted sm:text-base">
+            {isEn
+              ? 'Choose a topic below and open your email app, launch Gmail directly in the browser, or copy the prepared inquiry text in one click — no external form backend required.'
+              : 'Wählen Sie einfach das Thema aus und öffnen Sie Ihre E-Mail-App, starten Sie Gmail direkt im Browser oder kopieren Sie Text und Adresse mit einem Klick — komplett ohne Backend.'}
+          </p>
+
+          <!-- Topic Pills -->
+          <div
+            class="mt-7 flex flex-wrap gap-2.5"
+            role="group"
+            aria-label={isEn ? 'Select inquiry topic' : 'Anfragethema wählen'}
+          >
+            {
+              topics.map((topic, index) => (
+                <button
+                  type="button"
+                  data-topic={topic.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'topic-pill cursor-pointer rounded-sm border px-3.5 py-2 font-mono text-[11px] tracking-[0.08em] transition-colors duration-150',
+                    index === 0
+                      ? 'border-spotlight bg-spotlight text-stage-bg font-semibold'
+                      : 'border-white/15 bg-stage-bg/60 text-stage-text hover:border-spotlight/60 hover:text-spotlight',
+                  ]}
+                >
+                  {topic.label}
+                </button>
+              ))
+            }
+          </div>
+
+          <!-- Optional Fields -->
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                for="contact-name"
+                class="block font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase"
+              >
+                {isEn ? 'Name / Organization (optional)' : 'Name / Organisation (optional)'}
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                placeholder={isEn ? 'e.g. Alex Meyer, Acme GmbH' : 'z. B. Alex Meyer, Muster GmbH'}
+                class="mt-2 w-full rounded-sm border border-white/15 bg-stage-bg px-3.5 py-2.5 text-sm text-stage-text placeholder:text-stage-muted/50 focus:border-spotlight focus:outline-none"
+              />
+            </div>
+            <div>
+              <label
+                for="contact-date"
+                class="block font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase"
+              >
+                {isEn ? 'Preferred date & city (optional)' : 'Wunschtermin & Ort (optional)'}
+              </label>
+              <input
+                id="contact-date"
+                type="text"
+                placeholder={isEn ? 'e.g. Autumn 2027, Frankfurt' : 'z. B. Herbst 2027, Frankfurt'}
+                class="mt-2 w-full rounded-sm border border-white/15 bg-stage-bg px-3.5 py-2.5 text-sm text-stage-text placeholder:text-stage-muted/50 focus:border-spotlight focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label
+              for="contact-message"
+              class="block font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase"
+            >
+              {isEn ? 'Message' : 'Nachricht'}
+            </label>
+            <textarea
+              id="contact-message"
+              rows="4"
+              class="mt-2 w-full rounded-sm border border-white/15 bg-stage-bg px-3.5 py-2.5 text-sm leading-relaxed text-stage-text focus:border-spotlight focus:outline-none"
+            >{initialTopic.template}</textarea>
+          </div>
+
+          <!-- Subject preview -->
+          <p class="mt-3 font-mono text-[11px] text-stage-muted">
+            <span class="uppercase tracking-[0.12em]">{isEn ? 'Subject:' : 'Betreff:'}</span>{' '}
+            <span id="contact-subject-preview" class="text-stage-text/90">{initialTopic.subject}</span>
+          </p>
+
+          <!-- 3 Reliable Action Buttons -->
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              id="contact-mailto-link"
+              href={initialMailto}
+              class="inline-flex items-center justify-center gap-2 rounded-sm bg-spotlight px-6 py-3.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
+            >
+              <span>{isEn ? 'Open Mail App' : 'E-Mail-App öffnen'}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              id="contact-gmail-link"
+              href={initialGmail}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 px-5 py-3.5 text-sm font-semibold text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
+            >
+              <span>{isEn ? 'Open in Gmail' : 'In Gmail öffnen'}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <button
+              id="contact-copy-all"
+              type="button"
+              class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-white/15 bg-stage-bg/60 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.1em] text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
+            >
+              <span id="contact-copy-all-label">
+                {isEn ? 'Copy email & text' : 'Text & E-Mail kopieren'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Direct Contact Details + Inline Copy + Ticket Venue Link -->
+        <aside class="flex flex-col gap-6 border-t border-white/[0.08] pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.16em] text-stage-muted uppercase">
+              {isEn ? 'Direct Contact' : 'Direktkontakt'}
+            </p>
+            <p class="mt-2 font-display text-lg font-semibold text-stage-text">
+              Stefan Kollmeier · AI Theatre
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-2.5">
+              <a
+                href="mailto:kontakt@ai-theatre.com"
+                class="font-mono text-sm text-spotlight underline decoration-spotlight/35 underline-offset-4 transition-colors hover:text-spotlight-hover"
+              >
+                kontakt@ai-theatre.com
+              </a>
+              <button
+                id="contact-copy-email"
+                type="button"
+                class="cursor-pointer rounded-sm border border-white/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-stage-muted uppercase transition-colors hover:border-spotlight hover:text-spotlight"
+              >
+                {isEn ? 'Copy' : 'Kopieren'}
+              </button>
+            </div>
+            <p class="mt-3 font-mono text-sm text-stage-muted">
+              <a href="tel:+4915904144785" class="transition-colors hover:text-stage-text">
+                +49 1590 4144785
+              </a>
+            </p>
+          </div>
+
+          <div
+            id="contact-ticket-info"
+            class="hidden rounded-sm border border-spotlight/30 bg-spotlight/5 p-4"
+          >
+            <p class="font-mono text-[10px] tracking-[0.16em] text-spotlight uppercase">
+              {isEn ? 'Public Show · 18 Mar 2027' : 'Öffentliche Show · 18.03.2027'}
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-stage-text/90">
+              {isEn
+                ? 'Theater Moller Haus, Sandstraße 10, Darmstadt · 20:00 (doors 19:45).'
+                : 'Theater Moller Haus, Sandstraße 10, Darmstadt · 20:00 Uhr (Einlass 19:45 Uhr).'}
+            </p>
+            <a
+              href="https://theatermollerhaus.de"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-spotlight underline decoration-spotlight/35 underline-offset-4 transition-colors hover:text-spotlight-hover"
+            >
+              <span>theatermollerhaus.de</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="border-t border-white/[0.08] pt-5 text-xs leading-relaxed text-stage-muted">
+            {isEn
+              ? 'We usually reply within one business day. Location: Darmstadt / Frankfurt — available across DACH and Europe in English and German.'
+              : 'Rückmeldung in der Regel innerhalb eines Werktags. Standort: Darmstadt / Rhein-Main — buchbar im gesamten DACH-Raum und Europa (Deutsch & Englisch).'}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface TopicConfig {
+    id: string;
+    label: string;
+    subject: string;
+    template: string;
+  }
+
+  const section = document.getElementById('kontakt');
+  if (section) {
+    const lang = section.dataset.contactLang || 'de';
+    const isEn = lang === 'en';
+    const topics: TopicConfig[] = JSON.parse(section.dataset.topics || '[]');
+    const pills = Array.from(section.querySelectorAll<HTMLButtonElement>('.topic-pill'));
+    const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+    const dateInput = document.getElementById('contact-date') as HTMLInputElement | null;
+    const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+    const subjectPreview = document.getElementById('contact-subject-preview');
+    const mailtoLink = document.getElementById('contact-mailto-link') as HTMLAnchorElement | null;
+    const gmailLink = document.getElementById('contact-gmail-link') as HTMLAnchorElement | null;
+    const copyAllBtn = document.getElementById('contact-copy-all');
+    const copyAllLabel = document.getElementById('contact-copy-all-label');
+    const copyEmailBtn = document.getElementById('contact-copy-email');
+    const ticketInfo = document.getElementById('contact-ticket-info');
+
+    let activeTopic = topics[0];
+    let messageDirty = false;
+
+    function buildBody(): string {
+      const lines: string[] = [];
+      const rawMessage = messageInput?.value.trim() || activeTopic.template;
+      const nameVal = nameInput?.value.trim();
+      const dateVal = dateInput?.value.trim();
+
+      if (nameVal) {
+        lines.push(`${isEn ? 'Name / Organization' : 'Name / Organisation'}: ${nameVal}`);
+      }
+      if (dateVal) {
+        lines.push(`${isEn ? 'Preferred date & city' : 'Wunschtermin & Ort'}: ${dateVal}`);
+      }
+      if (lines.length > 0) {
+        lines.push('');
+      }
+      lines.push(rawMessage);
+      return lines.join('\n');
+    }
+
+    function updateLinks() {
+      const subject = activeTopic.subject;
+      const body = buildBody();
+      if (subjectPreview) subjectPreview.textContent = subject;
+      if (mailtoLink) {
+        mailtoLink.href = `mailto:kontakt@ai-theatre.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+      if (gmailLink) {
+        gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=kontakt@ai-theatre.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+    }
+
+    function selectTopic(topicId: string, forceTemplate = false) {
+      const found = topics.find((t) => t.id === topicId);
+      if (!found) return;
+      activeTopic = found;
+
+      pills.forEach((pill) => {
+        const isActive = pill.dataset.topic === topicId;
+        pill.setAttribute('aria-pressed', String(isActive));
+        pill.classList.toggle('border-spotlight', isActive);
+        pill.classList.toggle('bg-spotlight', isActive);
+        pill.classList.toggle('text-stage-bg', isActive);
+        pill.classList.toggle('font-semibold', isActive);
+        pill.classList.toggle('border-white/15', !isActive);
+        pill.classList.toggle('bg-stage-bg/60', !isActive);
+        pill.classList.toggle('text-stage-text', !isActive);
+      });
+
+      if (ticketInfo) {
+        ticketInfo.classList.toggle('hidden', topicId !== 'tickets');
+      }
+
+      if (messageInput && (forceTemplate || !messageDirty)) {
+        messageInput.value = found.template;
+        messageDirty = false;
+      }
+
+      updateLinks();
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        if (pill.dataset.topic) {
+          selectTopic(pill.dataset.topic, false);
+        }
+      });
+    });
+
+    nameInput?.addEventListener('input', updateLinks);
+    dateInput?.addEventListener('input', updateLinks);
+    messageInput?.addEventListener('input', () => {
+      messageDirty = true;
+      updateLinks();
+    });
+
+    // Global hook: any CTA with data-inquiry-topic selects that topic in #kontakt
+    document.querySelectorAll<HTMLElement>('[data-inquiry-topic]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const topic = el.dataset.inquiryTopic;
+        if (topic) {
+          selectTopic(topic, false);
+        }
+      });
+    });
+
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {
+        // fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    copyAllBtn?.addEventListener('click', async () => {
+      const fullText = `${isEn ? 'To' : 'An'}: kontakt@ai-theatre.com\n${isEn ? 'Subject' : 'Betreff'}: ${activeTopic.subject}\n\n${buildBody()}`;
+      const ok = await copyText(fullText);
+      if (copyAllLabel) {
+        const prev = isEn ? 'Copy email & text' : 'Text & E-Mail kopieren';
+        copyAllLabel.textContent = ok
+          ? isEn
+            ? '✓ Copied!'
+            : '✓ Kopiert!'
+          : 'kontakt@ai-theatre.com';
+        setTimeout(() => {
+          copyAllLabel.textContent = prev;
+        }, 2400);
+      }
+    });
+
+    copyEmailBtn?.addEventListener('click', async () => {
+      const ok = await copyText('kontakt@ai-theatre.com');
+      const prev = isEn ? 'Copy' : 'Kopieren';
+      copyEmailBtn.textContent = ok ? (isEn ? '✓ Copied' : '✓ Kopiert') : 'kontakt@ai-theatre.com';
+      setTimeout(() => {
+        copyEmailBtn.textContent = prev;
+      }, 2200);
+    });
+
+    updateLinks();
+  }
+</script>

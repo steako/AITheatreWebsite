@@ -1,0 +1,241 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const photos = isEn
+  ? [
+      {
+        src: '/images/gallery/podium-moller-haus.webp',
+        alt: 'Panel discussion and audience at Theater Moller Haus Darmstadt after an AI Theatre show',
+        title: 'Show & Audience Discussion',
+        meta: 'Theater Moller Haus · Photo: Roland Lentz',
+      },
+      {
+        src: '/images/gallery/szene-ki-kooperativ.webp',
+        alt: 'Two AI Theatre performers improvising live in front of an AI stage prompt',
+        title: 'Ist KI kooperativ? (Is AI Cooperative?)',
+        meta: 'Darmstadt 2024 · Photo: Roland Lentz',
+      },
+      {
+        src: '/images/gallery/impronale-kann-ki-lieben.webp',
+        alt: 'AI Theatre performers with Stefan Kollmeier on stage at Impronale Halle',
+        title: 'Kann KI lieben? (Can AI Love?)',
+        meta: 'Impronale Halle 2025',
+      },
+      {
+        src: '/images/gallery/die-letzte-pruefung.webp',
+        alt: 'Stage scene from Die letzte Prüfung – Wann ist der Mensch ein Mensch by AI Theatre',
+        title: 'Die letzte Prüfung – When is a Human a Human',
+        meta: 'Theater Moller Haus Darmstadt 2026',
+      },
+      {
+        src: '/images/gallery/macht-ki-unsterblich.webp',
+        alt: 'AI Theatre performers improvising live in front of the AI prompt during Macht KI unsterblich?',
+        title: 'Macht KI unsterblich? (Does AI Make Us Immortal?)',
+        meta: 'Theater Moller Haus 2026',
+      },
+      {
+        src: '/images/gallery/corporate-live-experiment.webp',
+        alt: 'Corporate audience watching an interactive AI Theatre live experiment',
+        title: 'Corporate Show & AI Lab',
+        meta: 'Live experiment inside a company',
+      },
+    ]
+  : [
+      {
+        src: '/images/gallery/podium-moller-haus.webp',
+        alt: 'Podiumsdiskussion und Publikum im Theater Moller Haus Darmstadt nach der AI Theatre Show',
+        title: 'Show & Publikumsdiskussion',
+        meta: 'Theater Moller Haus · Foto: Roland Lentz',
+      },
+      {
+        src: '/images/gallery/szene-ki-kooperativ.webp',
+        alt: 'Zwei Spielerinnen von AI Theatre improvisieren live vor einer KI-Szenenanweisung auf der Leinwand',
+        title: 'Ist KI kooperativ?',
+        meta: 'Darmstadt 2024 · Foto: Roland Lentz',
+      },
+      {
+        src: '/images/gallery/impronale-kann-ki-lieben.webp',
+        alt: 'AI Theatre Netzwerk mit Stefan Kollmeier auf der Bühne der Impronale Halle vor KI-Projektion',
+        title: 'Kann KI lieben?',
+        meta: 'Impronale Halle 2025',
+      },
+      {
+        src: '/images/gallery/die-letzte-pruefung.webp',
+        alt: 'Intime Bühnenszene bei Die letzte Prüfung – Wann ist der Mensch ein Mensch von AI Theatre',
+        title: 'Die letzte Prüfung – Wann ist der Mensch ein Mensch',
+        meta: 'Theater Moller Haus Darmstadt 2026',
+      },
+      {
+        src: '/images/gallery/macht-ki-unsterblich.webp',
+        alt: 'Spieler von AI Theatre improvisieren live vor dem Prompt des KI-Modells bei Macht KI unsterblich?',
+        title: 'Macht KI unsterblich?',
+        meta: 'Theater Moller Haus 2026',
+      },
+      {
+        src: '/images/gallery/corporate-live-experiment.webp',
+        alt: 'Business-Publikum verfolgt ein interaktives AI Theatre Live-Experiment vor Live-KI-Bildschirmen',
+        title: 'Corporate Show & KI-Lab',
+        meta: 'Live-Experiment im Unternehmen',
+      },
+    ];
+---
+
+<section
+  aria-label={isEn ? 'Stage impressions' : 'Bühneneindrücke'}
+  class="border-b border-white/[0.08] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+          {isEn ? 'STAGE & ATMOSPHERE' : 'BÜHNE & ATMOSPHÄRE'}
+        </p>
+        <h2
+          class="mt-3 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl"
+        >
+          {isEn ? 'Highlights from shows & labs' : 'Einblicke aus den Shows & Labs'}
+        </h2>
+      </div>
+      <p class="font-mono text-[11px] tracking-[0.12em] text-stage-muted uppercase">
+        {isEn ? 'Photos: Roland Lentz · Jens Walther · Markus Scholz' : 'Fotos: Roland Lentz · Jens Walther · Markus Scholz'}
+      </p>
+    </div>
+
+    <!-- Featured Reference: ESSEC Business School & Financial Times (3 real visuals) -->
+    <article class="mt-10 overflow-hidden rounded-sm border border-spotlight/30 bg-stage-surface">
+      <div class="flex flex-col justify-between gap-5 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <span class="inline-flex w-fit items-center rounded-sm border border-spotlight/35 bg-spotlight/10 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-spotlight uppercase">
+            Financial Times Feature
+          </span>
+          <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-stage-text sm:text-3xl">
+            {isEn
+              ? 'ESSEC Business School — AI as a Hybrid Leader'
+              : 'ESSEC Business School — KI als hybride Führungskraft'}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
+            {isEn ? (
+              <>
+                Interactive performance and live experiment during Noha El Attar’s Executive BrAIn
+                Seminar (August 2026) in front of hundreds of participants: what does it feel like
+                when an AI actively participates in decisions, pushes back, and leads? Subsequently
+                featured in the <strong class="font-medium text-stage-text">Financial Times</strong>{' '}
+                (December 2026).
+              </>
+            ) : (
+              <>
+                Interaktive Performance und Live-Experiment im Executive BrAIn Seminar von Noha El Attar
+                (August 2026) vor hunderten Teilnehmenden: Wie fühlt es sich an, wenn eine KI im Raum
+                real mitentscheidet, widerspricht und führt? Anschließend in der{' '}
+                <strong class="font-medium text-stage-text">Financial Times</strong> (Dezember 2026)
+                gefeatured.
+              </>
+            )}
+          </p>
+        </div>
+        <p class="shrink-0 font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase">
+          {isEn ? 'Aug 2026 · FT Feature Dec 2026' : 'Aug. 2026 · FT Feature Dez. 2026'}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12 lg:items-stretch">
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg lg:col-span-5">
+          <div class="relative aspect-[3/2] w-full flex-1 overflow-hidden">
+            <img
+              src="/images/gallery/essec-stage.webp"
+              alt={isEn
+                ? 'AI Theatre on stage at ESSEC Business School — Stefan Kollmeier, Ralf Wetzel, and Maria Ullmann in live dialogue'
+                : 'AI Theatre auf der Bühne der ESSEC Business School — Stefan Kollmeier, Ralf Wetzel und Maria Ullmann im Live-Gespräch'}
+              width="1400"
+              height="933"
+              class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
+            {isEn
+              ? 'Live on stage at ESSEC · Executive BrAIn Seminar'
+              : 'Live auf der ESSEC-Bühne · Executive BrAIn Seminar'}
+          </figcaption>
+        </figure>
+
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg lg:col-span-4">
+          <div class="relative aspect-[3/2] w-full flex-1 overflow-hidden">
+            <img
+              src="/images/gallery/essec-auditorium.webp"
+              alt={isEn
+                ? 'Packed auditorium during the Executive BrAIn Seminar at ESSEC Business School featuring AI Theatre'
+                : 'Vollbesetztes Auditorium beim Executive BrAIn Seminar an der ESSEC Business School mit AI Theatre'}
+              width="1400"
+              height="933"
+              class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
+            {isEn
+              ? 'Executive BrAIn Seminar · 26–28 Aug 2026'
+              : 'Executive BrAIn Seminar · 26.–28.08.2026'}
+          </figcaption>
+        </figure>
+
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#FFF1E5] lg:col-span-3">
+          <div class="flex flex-1 items-center justify-center overflow-hidden p-2">
+            <img
+              src="/images/gallery/financial-times-feature.webp"
+              alt={isEn
+                ? 'Excerpt from the Financial Times article featuring AI Theatre at ESSEC Business School'
+                : 'Auszug aus dem Financial Times Artikel über die AI Theatre Performance im ESSEC Seminar von Noha El Attar'}
+              width="490"
+              height="727"
+              class="max-h-[340px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:max-h-[300px]"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="border-t border-white/[0.08] bg-stage-bg px-4 py-3 font-mono text-[11px] text-stage-muted">
+            {isEn ? 'Financial Times · Quote Noha El Attar' : 'Financial Times · Zitat Noha El Attar'}
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 3x2 Stage Photo Grid -->
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        photos.map((photo) => (
+          <figure class="group overflow-hidden rounded-sm border border-white/[0.08] bg-stage-surface">
+            <div class="relative aspect-[3/2] w-full overflow-hidden bg-stage-bg">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width="1400"
+                height="933"
+                class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="border-t border-white/[0.08] px-5 py-4">
+              <div class="font-display text-sm font-semibold text-stage-text">
+                {photo.title}
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-stage-muted">
+                {photo.meta}
+              </div>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

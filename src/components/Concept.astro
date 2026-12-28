@@ -1,0 +1,103 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const pillars = isEn
+  ? [
+      {
+        number: '01 /',
+        title: 'REAL-TIME IMPROVISATION, NOT SLIDE DECKS',
+        description:
+          'No script, no canned answers. Every scene unfolds live in the moment — driven by language, body language, and timing. Opportunities and limits of AI become tangible within seconds.',
+        detail: 'UNSCRIPTED · IMMEDIATELY TANGIBLE',
+      },
+      {
+        number: '02 /',
+        title: 'CUSTOM AI STAGE AGENT — MULTI-SPEAKER LIVE AI',
+        description:
+          'Not a 1:1 laptop chatbot, but a stage- and group-ready live AI: our custom-built AI Stage Agent interacts in real time with multiple people speaking simultaneously in the room. Persona, knowledge base, role, voice, and guardrails are configurable live.',
+        detail: 'MULTI-SPEAKER · LIVE CONFIGURABLE',
+      },
+      {
+        number: '03 /',
+        title: 'EXPERIENCE-DRIVEN AI EXPERTISE & LIVE EXPERIMENT',
+        description:
+          'Since 2023, AI Theatre has tested how humans and machines truly collaborate across dozens of live experiments in exchange with AI research (including hessian.AI and guest experts from science and ethics), business, universities, and audiences.',
+        detail: 'SINCE 2023 · RESEARCH & PRACTICE',
+      },
+    ]
+  : [
+      {
+        number: '01 /',
+        title: 'ECHTZEIT-IMPROVISATION STATT FOLIENWÜSTE',
+        description:
+          'Kein Skript, keine vorgefertigten Antworten. Jede Szene entsteht live aus dem Moment heraus — im unmittelbaren Zusammenspiel von Sprache, Körpersprache und Timing. So werden Chancen und Grenzen von KI in Sekunden spürbar.',
+        detail: 'UNGESKRIPTET · UNMITTELBAR ERLEBBAR',
+      },
+      {
+        number: '02 /',
+        title: 'CUSTOM AI STAGE AGENT — MULTI-SPEAKER LIVE-KI',
+        description:
+          'Kein 1:1-Laptop-Chatbot, sondern eine bühnen- und gruppentaugliche Live-KI: Der eigens entwickelte AI Stage Agent interagiert in Echtzeit mit mehreren gleichzeitig sprechenden Menschen im Raum. Persona, Wissensbasis, Rolle, Stimme und Leitplanken sind live konfigurierbar.',
+        detail: 'MULTI-SPEAKER · LIVE KONFIGURIERBAR',
+      },
+      {
+        number: '03 /',
+        title: 'ERFAHRUNGSBASIERTE KI-EXPERTISE & LIVE-EXPERIMENT',
+        description:
+          'Seit 2023 testet AI Theatre in Dutzenden Live-Experimenten im Austausch mit KI-Forschung (u. a. hessian.AI sowie Gast-Expert:innen aus Forschung und Ethik), Wirtschaft, Hochschulen und Publikum, wie Mensch und Maschine wirklich zusammenarbeiten — Theorie wird sofort im eigenen Erleben geprüft.',
+        detail: 'SEIT 2023 · FORSCHUNG & PRAXIS',
+      },
+    ];
+---
+
+<section id="konzept" class="border-b border-white/[0.08] py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+        {isEn ? '01 / THE CONCEPT' : '01 / DAS KONZEPT'}
+      </p>
+      <h2
+        class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl lg:text-[2.75rem]"
+      >
+        {isEn ? 'Humans & machines in real dialogue' : 'Mensch & Maschine im echten Dialog'}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-stage-muted sm:text-lg">
+        {isEn
+          ? 'Based in Darmstadt/Frankfurt, Germany, AI Theatre has been creating interactive AI keynotes, AI Leadership Labs, and theatrical Turing tests since 2023 for companies, universities, festivals, and cultural venues across DACH and Europe. We do not just talk about artificial intelligence — we put it live in the room with multiple people to act, negotiate, and reveal its limits.'
+          : 'AI Theatre aus dem Raum Darmstadt/Frankfurt entwickelt seit 2023 interaktive KI-Keynotes, AI Leadership Labs und theatrale Turing-Tests für Unternehmen, Hochschulen, Festivals und Kulturhäuser im gesamten DACH-Raum und Europa. Wir sprechen nicht nur über Künstliche Intelligenz — wir lassen sie live mit mehreren Menschen im Raum handeln, verhandeln und Grenzen offenlegen.'}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <article class="flex h-full flex-col justify-between rounded-sm border border-white/[0.08] bg-stage-surface p-8 transition-colors duration-200 hover:border-white/20">
+            <div>
+              <p class="font-mono text-sm font-medium tracking-[0.14em] text-spotlight">
+                {pillar.number}
+              </p>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-tight text-stage-text uppercase">
+                {pillar.title}
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
+                {pillar.description}
+              </p>
+            </div>
+            <div class="mt-8 border-t border-white/[0.08] pt-4">
+              <span class="font-mono text-[11px] tracking-[0.16em] text-stage-muted uppercase">
+                {pillar.detail}
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

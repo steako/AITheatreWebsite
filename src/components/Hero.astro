@@ -1,0 +1,107 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+---
+
+<section class="relative overflow-hidden border-b border-white/[0.08] bg-stage-bg">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:py-24"
+  >
+    <!-- Left Column: Copy & CTAs -->
+    <div class="relative z-10 lg:col-span-7">
+      <h1
+        class="font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] text-stage-text uppercase break-words hyphens-auto sm:text-5xl sm:leading-[1.05] lg:text-[3.5rem] lg:leading-[1.04]"
+      >
+        {isEn ? (
+          <>Live improvisational theatre meets artificial intelligence.</>
+        ) : (
+          <>Live-Improvisations&shy;theater trifft künstliche Intelligenz.</>
+        )}
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-stage-muted sm:text-lg">
+        {isEn ? (
+          <>
+            The <strong class="font-medium text-stage-text">interactive AI keynote, AI Leadership Lab, and live show</strong>{' '}
+            that puts AI to the real test instead of showing slides: our custom-built{' '}
+            <strong class="font-medium text-stage-text">Multi-Speaker AI Stage Agent</strong>{' '}
+            converses in real time with multiple people at once — on major conference and theatre
+            stages as well as <strong class="font-medium text-stage-text">without a stage in your seminar room</strong>.
+          </>
+        ) : (
+          <>
+            Die <strong class="font-medium text-stage-text">interaktive KI-Keynote, das AI Leadership Lab und die Live-Show</strong>,
+            bei denen KI nicht nur auf Folien erklärt, sondern live auf die Probe gestellt wird:
+            Unser eigens entwickelter <strong class="font-medium text-stage-text">Multi-Speaker AI Stage Agent</strong>
+            spricht in Echtzeit mit mehreren Menschen gleichzeitig — auf großen Konferenz- und Theaterbühnen
+            genauso wie <strong class="font-medium text-stage-text">ohne Bühne im Seminarraum</strong>.
+          </>
+        )}
+      </p>
+
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <a
+          href="#kontakt"
+          data-inquiry-topic="corporate"
+          class="inline-flex items-center justify-center rounded-sm bg-spotlight px-6 py-3.5 text-sm font-semibold text-stage-bg transition-colors duration-200 hover:bg-spotlight-hover"
+        >
+          {isEn ? 'Request Keynote / Lab' : 'Keynote / Lab anfragen'}
+        </a>
+        <a
+          href="#formate"
+          class="inline-flex items-center justify-center rounded-sm border border-white/20 px-6 py-3.5 text-sm font-semibold text-stage-text transition-colors duration-200 hover:border-spotlight hover:text-spotlight"
+        >
+          {isEn ? 'Live AI & Formats' : 'Live-KI & Formate'}
+        </a>
+        <a
+          href="#termine"
+          class="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-sm font-medium text-stage-muted transition-colors duration-200 hover:text-spotlight sm:ml-2"
+        >
+          <span>{isEn ? 'Upcoming Dates' : 'Nächste Termine'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 border-t border-white/[0.08] pt-5">
+        <p class="font-mono text-xs tracking-[0.18em] text-stage-muted uppercase">
+          {isEn
+            ? 'MULTI-SPEAKER AI STAGE AGENT // STAGE & SEMINAR ROOM // SINCE 2023'
+            : 'MULTI-SPEAKER AI STAGE AGENT // BÜHNE & SEMINARRAUM // SEIT 2023'}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Column: Unmodified Original Logo seamlessly blended into #0E0E10 -->
+    <div class="relative lg:col-span-5">
+      <div class="relative mx-auto aspect-square w-full max-w-[520px] select-none">
+        <img
+          src="/images/ai-theatre-logo.jpg"
+          alt={
+            isEn
+              ? 'AI Theatre — Live improvisational theatre meets artificial intelligence'
+              : 'AI Theatre — Live-Improvisationstheater trifft künstliche Intelligenz'
+          }
+          width="1024"
+          height="1024"
+          class="hero-logo-mask h-full w-full object-contain"
+          loading="eager"
+          decoding="async"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-r from-stage-bg via-transparent to-stage-bg opacity-85"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-stage-bg via-transparent to-stage-bg opacity-85"
+          aria-hidden="true"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stage-bg: #0E0E10;
+  --color-stage-surface: #18181C;
+  --color-stage-border: rgba(255, 255, 255, 0.08);
+  --color-stage-text: #F4F4F0;
+  --color-stage-muted: #A0A0A8;
+  --color-spotlight: #E5A93C;
+  --color-spotlight-hover: #F0BA54;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: #0E0E10;
+    color: #F4F4F0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0E0E10;
+    color: #F4F4F0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(229, 169, 60, 0.28);
+    color: #F4F4F0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E5A93C;
+    outline-offset: 2px;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Seamless radial mask blending the dark curtain of the original logo into #0E0E10 */
+.hero-logo-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    #000 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 74% at 50% 50%,
+    #000 56%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 98%
+  );
+}

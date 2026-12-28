@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import TrustBar from '../../components/TrustBar.astro';
+import Partners from '../../components/Partners.astro';
+import Concept from '../../components/Concept.astro';
+import Formats from '../../components/Formats.astro';
+import Gallery from '../../components/Gallery.astro';
+import Schedule from '../../components/Schedule.astro';
+import Ensemble from '../../components/Ensemble.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import { buildHomeSchema } from '../../data/schema';
+
+const homeSchema = buildHomeSchema('en');
+---
+
+<BaseLayout
+  lang="en"
+  title="AI Theatre — Interactive AI Keynotes, Leadership Labs & Live AI Theatre"
+  description="Multi-speaker live AI on stage and in seminar rooms: interactive AI keynotes, AI Leadership Labs (no stage required), and theatrical Turing tests. Since 2023 · ESSEC / Financial Times · hessian.AI · DACH & Europe."
+  canonicalPath="/en/"
+  jsonLd={homeSchema}
+>
+  <Hero lang="en" />
+  <TrustBar lang="en" />
+  <Partners lang="en" />
+  <Concept lang="en" />
+  <Formats lang="en" />
+  <Gallery lang="en" />
+  <Schedule lang="en" />
+  <Ensemble lang="en" />
+  <Faq lang="en" />
+  <Contact lang="en" />
+</BaseLayout>

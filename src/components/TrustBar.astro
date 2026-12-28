@@ -1,0 +1,51 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+
+const items = isEn
+  ? [
+      'Live since 2023',
+      'Featured in the Financial Times',
+      'ESSEC Business School',
+      'hessian.AI & Kultur einer Digitalstadt',
+      'Impronale & Corporate Leadership Events',
+    ]
+  : [
+      'Seit 2023 live im Einsatz',
+      'Bekannt aus der Financial Times',
+      'ESSEC Business School',
+      'hessian.AI & Kultur einer Digitalstadt e.V.',
+      'Impronale & Corporate Leadership Events',
+    ];
+---
+
+<section
+  aria-label={isEn ? 'Experience and references' : 'Referenzen und Erfahrung'}
+  class="border-b border-white/[0.08] bg-stage-surface/40 py-5"
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-center font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase lg:justify-between"
+    >
+      {
+        items.map((item, index) => (
+          <li class="inline-flex items-center gap-3">
+            {index > 0 && (
+              <span
+                class="hidden h-1 w-1 rounded-full bg-spotlight/70 sm:inline-block"
+                aria-hidden="true"
+              />
+            )}
+            <span class={index === 1 ? 'text-stage-text' : ''}>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

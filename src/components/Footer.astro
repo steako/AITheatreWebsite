@@ -1,0 +1,64 @@
+---
+import type { Lang } from '../data/ensemble';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/[0.08] bg-stage-bg">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+    <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+      <div>
+        <a
+          href={isEn ? '/en/' : '/'}
+          class="font-display text-lg font-semibold tracking-tight text-stage-text transition-colors hover:text-spotlight"
+        >
+          AI Theatre
+        </a>
+        <p class="mt-1.5 text-sm text-stage-muted">
+          {isEn
+            ? 'Interactive AI keynotes, AI Leadership Labs & live AI theatre · ai-theatre.com'
+            : 'Interaktive KI-Keynotes, AI Leadership Labs & Live-KI-Theater · ai-theatre.com'}
+        </p>
+      </div>
+
+      <nav
+        aria-label={isEn ? 'Legal' : 'Rechtliches'}
+        class="flex flex-wrap items-center gap-6 text-sm text-stage-muted"
+      >
+        <a href={isEn ? '/' : '/en/'} class="font-mono text-xs tracking-[0.12em] uppercase transition-colors hover:text-spotlight">
+          {isEn ? 'DE Version' : 'EN Version'}
+        </a>
+        <a href="/impressum" class="transition-colors hover:text-stage-text">
+          {isEn ? 'Legal Notice (DE)' : 'Impressum'}
+        </a>
+        <a href="/datenschutz" class="transition-colors hover:text-stage-text">
+          {isEn ? 'Privacy Policy (DE)' : 'Datenschutz'}
+        </a>
+      </nav>
+    </div>
+
+    <div class="mt-8 flex flex-col justify-between gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
+      <p class="font-mono text-[11px] tracking-[0.14em] text-stage-muted uppercase">
+        © {currentYear} AI Theatre · {isEn ? 'All rights reserved' : 'Alle Rechte vorbehalten'}
+      </p>
+      <p class="font-mono text-[11px] tracking-[0.08em] text-stage-muted">
+        {isEn ? 'Photo credits: ' : 'Bildnachweise: '}Roland Lentz · Jens Walther · Markus Scholz (
+        <a
+          href="https://marsfoto.de"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-stage-text/80 underline decoration-white/25 underline-offset-2 transition-colors hover:text-spotlight"
+        >
+          marsfoto.de
+        </a>
+        )
+      </p>
+    </div>
+  </div>
+</footer>

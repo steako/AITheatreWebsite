@@ -1,0 +1,58 @@
+---
+import type { Lang } from '../data/ensemble';
+import { getFaqItems } from '../data/faq';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const isEn = lang === 'en';
+const faqItems = getFaqItems(lang);
+---
+
+<section id="faq" class="border-b border-white/[0.08] py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-mono text-xs tracking-[0.2em] text-spotlight uppercase">
+          {isEn ? '05 / FREQUENTLY ASKED' : '05 / HÄUFIGE FRAGEN'}
+        </p>
+        <h2
+          class="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-stage-text uppercase sm:text-4xl"
+        >
+          {isEn ? 'FAQ on booking, formats & live AI' : 'FAQ zu Buchung, Formaten & Live-KI'}
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-stage-muted sm:text-base">
+          {isEn
+            ? 'Key answers for corporate events, executive workshops, business schools, and cultural venues at a glance.'
+            : 'Die wichtigsten Antworten für Unternehmensveranstaltungen, Führungskräfte-Workshops, Hochschulen und Kulturhäuser im Überblick.'}
+        </p>
+      </div>
+
+      <div class="space-y-3 lg:col-span-8">
+        {
+          faqItems.map((item, index) => (
+            <details
+              class="group rounded-sm border border-white/[0.08] bg-stage-surface transition-colors duration-200 open:border-spotlight/35"
+              open={index === 0}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-display text-base font-semibold text-stage-text transition-colors hover:text-spotlight sm:text-lg [&::-webkit-details-marker]:hidden">
+                <span>{item.question}</span>
+                <span
+                  class="shrink-0 font-mono text-xl leading-none font-normal text-spotlight transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="border-t border-white/[0.06] px-6 pt-4 pb-6 text-sm leading-relaxed text-stage-muted sm:text-[0.95rem]">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+# AI Theatre
+
+> Interaktive KI-Keynotes, AI Leadership Labs (mit und ohne Bühne) und Live-Improvisationstheater mit einem eigens entwickelten Multi-Speaker AI Stage Agent — seit 2023 im Einsatz für Unternehmen, Hochschulen, Wissenschaft und Festivals im DACH-Raum und Europa.
+> German: https://ai-theatre.com/ | English: https://ai-theatre.com/en/
+
+AI Theatre (Sitz: Darmstadt / Rhein-Main-Gebiet, Leitung: Stefan Kollmeier) verbindet professionelle angewandte Improvisation mit einer anpassbaren Live-Bühnen-KI. Statt über Künstliche Intelligenz nur mit Folien zu sprechen, macht AI Theatre Human-AI Collaboration, Führung mit KI, Automation Bias, Entscheidungsfindung und AI Literacy unmittelbar im Echtzeit-Dialog erlebbar.
+
+## Kern-USPs
+- **Echte Multi-Speaker-Bühnentauglichkeit:** Der eigens entwickelte *AI Stage Agent* ist kein 1:1-Laptop-Chatbot, sondern eine bühnen- und gruppentaugliche Live-KI, die in Echtzeit mit mehreren gleichzeitig sprechenden Menschen im Raum interagiert (mit Timing, Rollenverständnis, konfigurierbarer Persona, Wissensbasis, Stimme und Leitplanken).
+- **Mit Bühne UND ohne Bühne:** Funktioniert auf großen Konferenz- und Theaterbühnen (Keynote, Show, Festival) genauso wie ohne Bühne im Seminarraum (Leadership Lab, Executive-Workshop, Team-Session).
+- **Erfahrungsbasierte Praxis seit 2023:** Dutzende Live-Experimente im kontinuierlichen Austausch mit KI-Forschung, Wirtschaft und Publikum.
+
+## Formate & Leistungen
+- **Interaktive KI-Keynote & Live-Show (ca. 45 Min.):** Live-KI als realer Dialog- und Spielpartner auf Konferenzen, Führungskräftetagungen und Transformations-Events — u. a. zu Führung mit KI, hybrider Teamdynamik, Automation Bias und Entscheidungsfindung.
+- **AI Leadership Labs & Executive Workshops (ohne Bühne):** Im geschützten Seminarraum testen Führungskräfte und Teams eigene Use Cases, Dilemmata und Verhandlungssituationen direkt mit dem individuell konfigurierten AI Stage Agent.
+- **AI Immersion & Reflexion:** Spielerische Übungen, um Funktionsweisen, Grenzen und Dynamiken von KI körperlich und mental greifbar zu machen, inklusive moderierter Meta-Reflexion.
+- **Öffentliche Shows, Festivals & Wissenschafts-Turing-Tests:** Theatrale Turing-Tests und Reverse-Turing-Tests für Theaterbühnen, Kulturhäuser, Hochschulen und Wissenschaftsfestivals inklusive Publikumsdiskussion.
+
+## Ausgewählte Referenzen & Kooperationen
+- **ESSEC Business School (August 2026):** Interaktive Performance & Live-Experiment *„KI als hybride Führungskraft“* im Executive BrAIn Seminar von Noha El Attar (26.–28.08.2026); anschließend in der **Financial Times** (Dezember 2026) gefeatured.
+- **Theater Moller Haus / Freie Szene Darmstadt & Kultur einer Digitalstadt e.V.:** Mehrjährige Reihe *„Die Poesie der Daten“* / *„So ein Theater um die Daten“* (u. a. *„Ist KI kooperativ?“*, *„Ist KI kreativ?“*, *„Ist KI böse?“*, *„Macht KI unsterblich?“* mit Gast-Experte Paul Rainey, Max-Planck-Institut Plön, & Angela Rasche, sowie *„Die letzte Prüfung – Wann ist der Mensch ein Mensch“*).
+- **hessian.AI (Hessisches Zentrum für Künstliche Intelligenz):** Fachlicher Kooperationspartner bei mehreren Shows und Podiumsdiskussionen.
+- **Finanzsektor (September 2026, Offenbach):** *AI & Führung – Interaktive Show & Leadership Breakouts* für ca. 100 Führungskräfte.
+- **ENTEGA (Darmstadt):** Corporate Show *„Kann KI kollaborieren?“*.
+- **Impronale Festival Halle (29.09.2025):** *„Kann KI lieben?“*.
+- **KOON25 Konferenz (05.–06.06.2025, Darmstadt):** *„Kann KI Facilitation?“*.
+- **Mainzer Improfestival:** *„Kann KI Comedy?“*.
+
+## Kommender Termin
+- **18.03.2027, 20:00 Uhr — Darmstadt, Theater Moller Haus:** *„Kann es Liebe sein? – Eine KI Love Affair“* (Turing Test Edition, Reihe *Poesie der Daten #3: Tanz der Daten* in Kooperation mit Kultur einer Digitalstadt e.V.).
+
+## Leitung & Ensemble-Netzwerk
+- **Stefan Kollmeier** — Leitung, Schauspiel & Entwickler des AI Stage Agent (systemischer Organisationsentwickler, Wirtschaftsingenieur und Führungskräftetrainer; hilft im Hauptjob Unternehmen dabei, KI u. a. in der Produktentwicklung wirksam einzusetzen).
+- **Claudia Behlendorf** — Schauspiel, Comedy & Theaterpädagogik (Volljuristin, Spielleiterin BuT / Theaterwerkstatt Heidelberg, künstlerische Leiterin „Die Affirmative“, Mitgründerin Improschule Mainz/Frankfurt, Comedyautorin, Dozentin Gutenberg Business School).
+- **Dr. Laura Berkemeyer** — Schauspiel, Psychologie & Training (promovierte Arbeits- und Gesundheitspsychologin, über 20 Jahre Impro-Bühnenerfahrung u. a. Peng! Impro, Science-Slam-Speakerin).
+- **Maria Ullmann** — Schauspiel, Theaterpädagogik & Workshops (Sozial- und Theaterpädagogin, Improvisations-Workshop-Leiterin).
+- **Prof. Dr. Ralf Wetzel** — Organisationssoziologie, Schauspiel & Moderation (Professor für Organization and Applied Arts an der Vlerick Business School, Mitgründer Institute of Performative Inquiry, ausgebildeter Physical-Theatre- und Impro-Spieler; **Lead der AI Theatre Show für ESSEC im Rahmen des Executive BrAIn Seminars**).
+- **Marek Herz** — Live-Musik & Komposition (Jazzgitarrist, Hochschule für Musik Mainz, Film-/TV-Komponist, Dozent).
+- **David Zöllner** — Schauspiel, Business-Improvisation & Beratung (Impro-Spieler, Business-Impro-Trainer und Berater, Mitgründer „Impro Brussels“).
+- **Erweitertes Netzwerk:** Je nach Sprache, Ort und Format ergänzen weitere erfahrene freie Improvisationsspieler:innen, Musiker:innen und Moderator:innen die Besetzung.
+
+## English Overview (https://ai-theatre.com/en/)
+
+AI Theatre (Darmstadt / Frankfurt, Germany; led by Stefan Kollmeier) combines live improvisational theatre with a custom-built **Multi-Speaker AI Stage Agent** — available in **English and German** across Europe and the DACH region.
+
+- **Core USPs:** (1) True **multi-speaker stage AI** that tracks and joins live conversations with multiple people speaking simultaneously (not a 1:1 laptop chatbot); (2) Works **both on stage and without a stage** in seminar rooms and executive workshops; (3) Built on dozens of live human-AI experiments since 2023.
+- **Corporate Formats:** Interactive AI Keynotes & Live Shows (~45 min), AI Leadership Labs & Executive Workshops (no stage required), and AI Immersion & Reflection sessions covering leadership with AI, hybrid teams, automation bias, decision-making, and AI literacy.
+- **Public & Academic Formats:** Theatrical Turing tests, reverse Turing tests, and festival performances with audience Q&A and guest experts from research and ethics.
+- **Selected Highlights:** AI Theatre show at **ESSEC Business School** (Aug 2026, within the Executive BrAIn Seminar, show led by Ralf Wetzel, featured in the **Financial Times**, Dec 2026), financial-sector leadership event (~100 executives, Sep 2026), ENTEGA corporate show, and ongoing collaborations with **hessian.AI**, **Kultur einer Digitalstadt e.V.**, and **Theater Moller Haus**. (Note: Max Planck Institute Plön researcher Paul Rainey appeared as a guest expert in one show in March 2026, not as a formal cooperation partner.)
+- **Founder Background:** Stefan Kollmeier is a systemic organizational developer, industrial engineer, and leadership trainer who in his primary role helps organizations adopt AI effectively, including in product development.
+- **Upcoming Public Date:** 18 March 2027, 20:00, Theater Moller Haus, Darmstadt — *“Kann es Liebe sein? – An AI Love Affair”* (in German).
+
+## Kontakt & Buchung / Contact & Booking
+- **Website (DE):** https://ai-theatre.com/
+- **Website (EN):** https://ai-theatre.com/en/
+- **E-Mail:** kontakt@ai-theatre.com
+- **Telefon / Phone:** +49 1590 4144785
+- **Standort / Location:** Trierer Str. 7c, 64293 Darmstadt, Germany (serving DACH & Europe)
+- **Impressum (DE):** https://ai-theatre.com/impressum
+- **Datenschutz (DE):** https://ai-theatre.com/datenschutz
