@@ -47,22 +47,30 @@ const networkMembers = getNetworkMembers(lang);
       </div>
     </div>
 
-    <!-- Symmetric 4x2 Equal-Weight Ensemble Grid (7 profiles + 1 extended network card) -->
-    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <!-- Symmetric 3x3 Equal-Weight Ensemble Grid (8 profiles + 1 extended network card) -->
+    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {
         networkMembers.map((member) => (
           <article class="group flex h-full flex-col">
             <div class="relative aspect-square w-full overflow-hidden rounded-sm border border-white/[0.08] bg-stage-surface">
               {member.image ? (
-                <img
-                  src={member.image}
-                  alt={member.imageAlt}
-                  width="640"
-                  height="640"
-                  class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  loading="eager"
-                  decoding="async"
-                />
+                <>
+                  <img
+                    src={member.image}
+                    alt={member.imageAlt}
+                    width="640"
+                    height="640"
+                    class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  {member.photoCredit && (
+                    <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-sm bg-stage-bg/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.06em] text-stage-text/90 backdrop-blur-xs">
+                      {isEn ? 'Photo: ' : 'Foto: '}
+                      {member.photoCredit}
+                    </span>
+                  )}
+                </>
               ) : (
                 <div
                   class="relative flex h-full w-full flex-col items-center justify-center bg-stage-surface"

@@ -7,6 +7,7 @@ export interface NetworkMember {
   initials: string;
   image?: string;
   imageAlt: string;
+  photoCredit?: string;
 }
 
 const membersDe: NetworkMember[] = [
@@ -65,6 +66,15 @@ const membersDe: NetworkMember[] = [
     image: '/images/network/david.webp',
     imageAlt: 'Porträt von David Zöllner',
   },
+  {
+    name: 'Dr. Roland Lentz',
+    role: 'Kuration, Moderation & Kultur einer Digitalstadt e.V.',
+    bio: 'Promovierter Biologe und Ökotoxikologe, Innovations- und Kulturmanager sowie freiberuflicher Coach und Moderator (u. a. langjähriger Geschäftsbereichsleiter Innovation & Nachhaltigkeit der IHK Darmstadt). Bei Kultur einer Digitalstadt e.V. leitet und kuratiert er die Reihe „Poesie der Daten“ und begleitet die gemeinsamen KI-Bühnenformate mit AI Theatre.',
+    initials: 'RL',
+    image: '/images/network/roland.webp',
+    imageAlt: 'Porträt von Dr. Roland Lentz (Foto: Klaus Mai)',
+    photoCredit: 'Klaus Mai',
+  },
 ];
 
 const membersEn: NetworkMember[] = [
@@ -122,6 +132,15 @@ const membersEn: NetworkMember[] = [
     initials: 'DZ',
     image: '/images/network/david.webp',
     imageAlt: 'Portrait of David Zöllner',
+  },
+  {
+    name: 'Dr. Roland Lentz',
+    role: 'Curation, Moderation & Kultur einer Digitalstadt e.V.',
+    bio: 'Biologist and ecotoxicologist (PhD), innovation and cultural manager, coach, and moderator (including many years heading Innovation & Sustainability at IHK Darmstadt). At Kultur einer Digitalstadt e.V., he leads and curates the “Poetry of Data” series and co-curates the joint AI stage formats with AI Theatre.',
+    initials: 'RL',
+    image: '/images/network/roland.webp',
+    imageAlt: 'Portrait of Dr. Roland Lentz (Photo: Klaus Mai)',
+    photoCredit: 'Klaus Mai',
   },
 ];
 

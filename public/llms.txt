@@ -8,7 +8,8 @@ AI Theatre (Sitz: Darmstadt / Rhein-Main-Gebiet, Leitung: Stefan Kollmeier) verb
 ## Kern-USPs
 - **Echte Multi-Speaker-Bühnentauglichkeit:** Der eigens entwickelte *AI Stage Agent* ist kein 1:1-Laptop-Chatbot, sondern eine bühnen- und gruppentaugliche Live-KI, die in Echtzeit mit mehreren gleichzeitig sprechenden Menschen im Raum interagiert (mit Timing, Rollenverständnis, konfigurierbarer Persona, Wissensbasis, Stimme und Leitplanken).
 - **Mit Bühne UND ohne Bühne:** Funktioniert auf großen Konferenz- und Theaterbühnen (Keynote, Show, Festival) genauso wie ohne Bühne im Seminarraum (Leadership Lab, Executive-Workshop, Team-Session).
-- **Erfahrungsbasierte Praxis seit 2023:** Dutzende Live-Experimente im kontinuierlichen Austausch mit KI-Forschung, Wirtschaft und Publikum.
+- **Gruppengrößen & Skalierbarkeit:** Von kompakten Team- und Führungskräfte-Workshops (10–30 Personen) bis zu Großveranstaltungen, Kongressen und Executive Events mit über 100 Teilnehmenden.
+- **Website (Stefan Kollmeier):** https://stefankollmeier.de/
 
 ## Formate & Leistungen
 - **Interaktive KI-Keynote & Live-Show (ca. 45 Min.):** Live-KI als realer Dialog- und Spielpartner auf Konferenzen, Führungskräftetagungen und Transformations-Events — u. a. zu Führung mit KI, hybrider Teamdynamik, Automation Bias und Entscheidungsfindung.
@@ -37,6 +38,7 @@ AI Theatre (Sitz: Darmstadt / Rhein-Main-Gebiet, Leitung: Stefan Kollmeier) verb
 - **Prof. Dr. Ralf Wetzel** — Organisationssoziologie, Schauspiel & Moderation (Professor für Organization and Applied Arts an der Vlerick Business School, Mitgründer Institute of Performative Inquiry, ausgebildeter Physical-Theatre- und Impro-Spieler; **Lead der AI Theatre Show für ESSEC im Rahmen des Executive BrAIn Seminars**).
 - **Marek Herz** — Live-Musik & Komposition (Jazzgitarrist, Hochschule für Musik Mainz, Film-/TV-Komponist, Dozent).
 - **David Zöllner** — Schauspiel, Business-Improvisation & Beratung (Impro-Spieler, Business-Impro-Trainer und Berater, Mitgründer „Impro Brussels“).
+- **Dr. Roland Lentz** — Kuration, Moderation & Kultur einer Digitalstadt e.V. (promovierter Biologe/Ökotoxikologe, Innovations- & Kulturmanager, Leiter & Kurator von „Poesie der Daten“).
 - **Erweitertes Netzwerk:** Je nach Sprache, Ort und Format ergänzen weitere erfahrene freie Improvisationsspieler:innen, Musiker:innen und Moderator:innen die Besetzung.
 
 ## English Overview (https://ai-theatre.com/en/)

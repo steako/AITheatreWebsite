@@ -17,9 +17,16 @@ const faqDe: FaqItem[] = [
       'Nein. AI Theatre funktioniert auf großen Konferenz- und Theaterbühnen genauso gut wie komplett ohne Bühne im Seminar- oder Meetingraum. Für kompakte Formate wie AI Leadership Labs, Executive-Workshops oder Team-Sessions reicht ein normaler Raum mit Bildschirm oder Beamer und Ton — Bühnenaufbau oder Lichttechnik sind nicht erforderlich.',
   },
   {
-    question: 'Für welche Unternehmens-Events und Themen eignet sich AI Theatre?',
+    question:
+      'Kann man AI Theatre für Firmenevents, Tagungen oder Führungskräfte-Workshops buchen — und für welche Gruppengrößen?',
     answer:
-      'Unsere Corporate-Formate eignen sich besonders für Führungskräftetagungen, KI-Transformations-Kick-offs, Innovations- und Kultur-Events sowie Weiterbildungen zu AI Literacy. Typische Schwerpunkte sind Führung im hybriden Mensch-KI-Team, Entscheidungsfindung, Automation Bias, Rollenverteilung, kritische KI-Reflexion und der Abbau von Berührungsängsten.',
+      'Ja. Neben künstlerischen Theaterproduktionen bietet AI Theatre interaktive Keynotes, Corporate Shows und praxisnahe Workshops für Unternehmen zu Hybrid Leadership, KI-Integration, AI Literacy und spielerischen Live-Simulationen ohne PowerPoint-Monotonie. Die Formate sind flexibel skalierbar — von kompakten Team- und Führungskräfte-Workshops mit 10 bis 30 Personen bis zu Großveranstaltungen, Kongressen und Executive Events mit über 100 Teilnehmenden.',
+  },
+  {
+    question:
+      'Worin unterscheidet sich AI Theatre von einer klassischen KI-Keynote oder einem Zauberer?',
+    answer:
+      'Statt fertiger Folien oder reiner Show-Effekte agiert die KI live und ungeskriptet mit den Improvisationsschauspieler:innen und dem Publikum. So werden echte Dynamiken — von Vertrauen über Fehlertoleranz und Automation Bias bis zur Entscheidungsfindung in Mensch-KI-Teams — unmittelbar sichtbar und anschließend gemeinsam reflektiert.',
   },
   {
     question: 'Lässt sich die KI an unsere Branche, Sprache oder konkrete Fragestellungen anpassen?',
@@ -50,9 +57,16 @@ const faqEn: FaqItem[] = [
       'No. AI Theatre works just as well on large conference and theatre stages as it does completely without a stage in a seminar or boardroom. For compact formats like AI Leadership Labs, executive workshops, or team sessions, a standard room with a screen or projector and audio is all you need — no stage build or lighting rig required.',
   },
   {
-    question: 'Which corporate events and topics is AI Theatre best suited for?',
+    question:
+      'Can AI Theatre be booked for corporate events, conferences, or leadership workshops — and for which group sizes?',
     answer:
-      'Our corporate formats are designed for leadership offsites, AI transformation kick-offs, innovation and culture events, and AI literacy programs. Typical topics include leading hybrid human-AI teams, decision-making, automation bias, role clarity, critical AI reflection, and reducing hesitation around new technology.',
+      'Yes. Alongside artistic theatre productions, AI Theatre delivers interactive keynotes, corporate shows, and hands-on workshops focused on hybrid leadership, AI integration, team AI literacy, and playful live simulations without PowerPoint monotony. Formats scale seamlessly from compact team and leadership workshops of 10 to 30 participants up to large conferences, congresses, and executive events with over 100 attendees.',
+  },
+  {
+    question:
+      'How does AI Theatre differ from a traditional AI keynote or a stage magician?',
+    answer:
+      'Instead of static slides or pure stage illusions, the AI performs live and unscripted with improv actors and the audience. Real-world dynamics — from trust and error tolerance to automation bias and decision-making in human-AI teams — become immediately visible and are reflected on together afterwards.',
   },
   {
     question: 'Can the AI be customized to our industry, language, or specific challenges?',

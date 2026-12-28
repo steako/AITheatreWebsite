@@ -24,6 +24,7 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
       founder: { '@id': FOUNDER_ID },
       email: 'kontakt@ai-theatre.com',
       telephone: '+49 1590 4144785',
+      sameAs: ['https://stefankollmeier.de/'],
       availableLanguage: ['de', 'en'],
       address: {
         '@type': 'PostalAddress',
@@ -64,6 +65,7 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
         : 'Inhaber, Leitung, Schauspiel & Entwickler des AI Stage Agent',
       worksFor: { '@id': ORG_ID },
       email: 'kontakt@ai-theatre.com',
+      sameAs: ['https://stefankollmeier.de/'],
       description: isEn
         ? 'Systemic organizational developer, industrial engineer, and leadership trainer — in his primary role, he helps organizations adopt AI effectively, including in product development. Combines over ten years of applied improvisation with business and technology, and founded AI Theatre in 2023.'
         : 'Systemischer Organisationsentwickler, Wirtschaftsingenieur und Führungskräftetrainer — in seinem Hauptjob hilft er Unternehmen dabei, KI u. a. in der Produktentwicklung wirksam einzusetzen. Verbindet seit über zehn Jahren angewandte Improvisation, Wirtschaft und Technologie und gründete 2023 AI Theatre.',
