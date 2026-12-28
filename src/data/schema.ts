@@ -4,7 +4,11 @@ import { getUpcomingEvents } from './events';
 
 const SITE_URL = 'https://ai-theatre.com';
 const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
 const FOUNDER_ID = `${SITE_URL}/#stefan-kollmeier`;
+const SERVICE_KEYNOTE_ID = `${SITE_URL}/#service-keynote`;
+const SERVICE_LAB_ID = `${SITE_URL}/#service-leadership-lab`;
+const SERVICE_PUBLIC_ID = `${SITE_URL}/#service-public-shows`;
 
 export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
   const isEn = lang === 'en';
@@ -17,14 +21,19 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
       '@type': ['Organization', 'PerformingGroup'],
       '@id': ORG_ID,
       name: 'AI Theatre',
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       logo: `${SITE_URL}/images/ai-theatre-logo.jpg`,
       image: `${SITE_URL}/images/ai-theatre-logo.jpg`,
       foundingDate: '2023',
       founder: { '@id': FOUNDER_ID },
       email: 'kontakt@ai-theatre.com',
       telephone: '+49 1590 4144785',
-      sameAs: ['https://stefankollmeier.de/'],
+      sameAs: [
+        'https://www.linkedin.com/company/ai-theatre',
+        'https://www.linkedin.com/in/stefan-kollmeier/',
+        'https://www.youtube.com/@stefankollmeier3722',
+        'https://stefankollmeier.de/',
+      ],
       availableLanguage: ['de', 'en'],
       address: {
         '@type': 'PostalAddress',
@@ -43,36 +52,71 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
       description: isEn
         ? 'Based in Darmstadt/Frankfurt, Germany, AI Theatre combines professional live improvisational theatre with a custom Multi-Speaker AI Stage Agent since 2023. Interactive AI keynotes, AI Leadership Labs (with or without a stage), and theatrical Turing tests for companies, business schools, festivals, and cultural venues across DACH and Europe.'
         : 'AI Theatre aus Darmstadt/Frankfurt verbindet seit 2023 professionelles Live-Improvisationstheater mit einem eigens entwickelten Multi-Speaker AI Stage Agent. Interaktive KI-Keynotes, Leadership Labs (auch ohne Bühne) und theatrale Turing-Tests für Unternehmen, Hochschulen, Festivals und Kulturhäuser im DACH-Raum und Europa.',
-      knowsAbout: [
-        'Artificial Intelligence',
-        'Applied Improvisation',
-        'Human-AI Collaboration',
-        'Leadership Development',
-        'AI Literacy',
-        'Automation Bias',
-        'Custom AI Stage Agent',
-        'AI Keynote',
-        'KI Keynote',
-        'AI Leadership Lab',
-      ],
+      knowsAbout: isEn
+        ? [
+            'Interactive AI Theatre',
+            'Applied Improvisation',
+            'Human-AI Collaboration',
+            'Hybrid Leadership & AI-Enabled Team Dynamics',
+            'Live Experiments & Stage Moderation',
+            'AI Literacy',
+            'Automation Bias',
+            'Multi-Speaker AI Stage Agent',
+            'AI Keynote',
+            'AI Leadership Lab',
+          ]
+        : [
+            'Interaktives KI-Theater',
+            'Angewandte Improvisation',
+            'Mensch-KI-Kollaboration',
+            'Hybrid Leadership & KI-gestützte Teamführung',
+            'Live-Experimente & Moderation',
+            'AI Literacy',
+            'Automation Bias',
+            'Multi-Speaker AI Stage Agent',
+            'KI Keynote',
+            'AI Leadership Lab',
+          ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: isEn ? 'Formats, Shows & Workshops' : 'Formate, Shows & Workshops',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@id': SERVICE_KEYNOTE_ID } },
+          { '@type': 'Offer', itemOffered: { '@id': SERVICE_LAB_ID } },
+          { '@type': 'Offer', itemOffered: { '@id': SERVICE_PUBLIC_ID } },
+        ],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: `${SITE_URL}/`,
+      name: 'AI Theatre',
+      inLanguage: ['de', 'en'],
+      publisher: { '@id': ORG_ID },
     },
     {
       '@type': 'Person',
       '@id': FOUNDER_ID,
       name: 'Stefan Kollmeier',
+      url: 'https://stefankollmeier.de/',
       jobTitle: isEn
         ? 'Founder, Lead, Performer & AI Stage Agent Developer'
         : 'Inhaber, Leitung, Schauspiel & Entwickler des AI Stage Agent',
       worksFor: { '@id': ORG_ID },
       email: 'kontakt@ai-theatre.com',
-      sameAs: ['https://stefankollmeier.de/'],
+      sameAs: [
+        'https://www.linkedin.com/in/stefan-kollmeier/',
+        'https://stefankollmeier.de/',
+        'https://www.youtube.com/@stefankollmeier3722',
+      ],
       description: isEn
         ? 'Systemic organizational developer, industrial engineer, and leadership trainer — in his primary role, he helps organizations adopt AI effectively, including in product development. Combines over ten years of applied improvisation with business and technology, and founded AI Theatre in 2023.'
         : 'Systemischer Organisationsentwickler, Wirtschaftsingenieur und Führungskräftetrainer — in seinem Hauptjob hilft er Unternehmen dabei, KI u. a. in der Produktentwicklung wirksam einzusetzen. Verbindet seit über zehn Jahren angewandte Improvisation, Wirtschaft und Technologie und gründete 2023 AI Theatre.',
     },
     {
       '@type': 'Service',
-      '@id': `${SITE_URL}/#service-keynote`,
+      '@id': SERVICE_KEYNOTE_ID,
       name: isEn ? 'Corporate AI Keynote & Live Show' : 'Corporate KI Keynote & Live-Show',
       provider: { '@id': ORG_ID },
       serviceType: isEn
@@ -86,7 +130,7 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
     },
     {
       '@type': 'Service',
-      '@id': `${SITE_URL}/#service-leadership-lab`,
+      '@id': SERVICE_LAB_ID,
       name: isEn
         ? 'AI Leadership Lab & Workshop (no stage required)'
         : 'AI Leadership Lab & Workshop (ohne Bühne)',
@@ -102,7 +146,7 @@ export function buildHomeSchema(lang: Lang = 'de'): Record<string, unknown> {
     },
     {
       '@type': 'Service',
-      '@id': `${SITE_URL}/#service-public-shows`,
+      '@id': SERVICE_PUBLIC_ID,
       name: isEn
         ? 'Public Shows, Festivals & Science Turing Tests'
         : 'Öffentliche Shows, Festivals & Wissenschafts-Turing-Tests',
