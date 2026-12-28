@@ -40,7 +40,8 @@ const membersDe: NetworkMember[] = [
     role: 'Schauspiel, Theaterpädagogik & Workshops',
     bio: 'Sozial- und Theaterpädagogin sowie Improvisations-Workshop-Leiterin. Verbindet Schauspiel, angewandte Improvisation und pädagogische Moderation in interaktiven Bühnenformaten, Workshops und Reflexionsräumen.',
     initials: 'MU',
-    imageAlt: 'Monogramm-Platzhalter für Maria Ullmann',
+    image: '/images/network/maria.webp',
+    imageAlt: 'Porträt von Maria Ullmann',
   },
   {
     name: 'Prof. Dr. Ralf Wetzel',
@@ -107,7 +108,8 @@ const membersEn: NetworkMember[] = [
     role: 'Acting, Theatre Pedagogy & Workshops',
     bio: 'Social and theatre educator and improv workshop facilitator. Combines acting, applied improvisation, and facilitation across interactive stage formats, workshops, and reflection spaces.',
     initials: 'MU',
-    imageAlt: 'Monogram placeholder for Maria Ullmann',
+    image: '/images/network/maria.webp',
+    imageAlt: 'Portrait of Maria Ullmann',
   },
   {
     name: 'Prof. Dr. Ralf Wetzel',
