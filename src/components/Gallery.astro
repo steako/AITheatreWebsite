@@ -145,9 +145,9 @@ const photos = isEn
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12 lg:items-stretch">
-        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg lg:col-span-5">
-          <div class="relative aspect-[3/2] w-full flex-1 overflow-hidden">
+      <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-[1.5fr_1.5fr_0.75fr] lg:items-stretch">
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg transition-colors duration-300 hover:border-spotlight/40">
+          <div class="relative aspect-[3/2] w-full overflow-hidden bg-stage-bg">
             <img
               src="/images/gallery/essec-stage.webp"
               alt={isEn
@@ -155,20 +155,20 @@ const photos = isEn
                 : 'AI Theatre auf der Bühne der ESSEC Business School — Stefan Kollmeier, Ralf Wetzel und Maria Ullmann im Live-Gespräch'}
               width="1400"
               height="933"
-              class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              class="h-full w-full object-contain"
               loading="eager"
               decoding="async"
             />
           </div>
-          <figcaption class="border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
+          <figcaption class="flex flex-1 items-center border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
             {isEn
               ? 'Live on stage at ESSEC · Executive BrAIn Seminar'
               : 'Live auf der ESSEC-Bühne · Executive BrAIn Seminar'}
           </figcaption>
         </figure>
 
-        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg lg:col-span-4">
-          <div class="relative aspect-[3/2] w-full flex-1 overflow-hidden">
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-stage-bg transition-colors duration-300 hover:border-spotlight/40">
+          <div class="relative aspect-[3/2] w-full overflow-hidden bg-stage-bg">
             <img
               src="/images/gallery/essec-auditorium.webp"
               alt={isEn
@@ -176,20 +176,20 @@ const photos = isEn
                 : 'Vollbesetztes Auditorium beim Executive BrAIn Seminar an der ESSEC Business School mit AI Theatre'}
               width="1400"
               height="933"
-              class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              class="h-full w-full object-contain"
               loading="eager"
               decoding="async"
             />
           </div>
-          <figcaption class="border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
+          <figcaption class="flex flex-1 items-center border-t border-white/[0.08] px-4 py-3 font-mono text-[11px] text-stage-muted">
             {isEn
               ? 'Executive BrAIn Seminar · 26–28 Aug 2026'
               : 'Executive BrAIn Seminar · 26.–28.08.2026'}
           </figcaption>
         </figure>
 
-        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#FFF1E5] lg:col-span-3">
-          <div class="flex flex-1 items-center justify-center overflow-hidden p-2">
+        <figure class="group flex flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#FFF1E5] transition-colors duration-300 hover:border-spotlight/40">
+          <div class="relative flex flex-1 items-center justify-center overflow-hidden p-2">
             <img
               src="/images/gallery/financial-times-feature.webp"
               alt={isEn
@@ -197,12 +197,12 @@ const photos = isEn
                 : 'Auszug aus dem Financial Times Artikel über die AI Theatre Performance im ESSEC Seminar von Noha El Attar'}
               width="490"
               height="727"
-              class="max-h-[340px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:max-h-[300px]"
+              class="max-h-[360px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:absolute lg:inset-0 lg:m-auto lg:h-full lg:w-full lg:max-h-none lg:p-2"
               loading="eager"
               decoding="async"
             />
           </div>
-          <figcaption class="border-t border-white/[0.08] bg-stage-bg px-4 py-3 font-mono text-[11px] text-stage-muted">
+          <figcaption class="flex items-center border-t border-white/[0.08] bg-stage-bg px-4 py-3 font-mono text-[11px] text-stage-muted">
             {isEn ? 'Financial Times · Quote Noha El Attar' : 'Financial Times · Zitat Noha El Attar'}
           </figcaption>
         </figure>
