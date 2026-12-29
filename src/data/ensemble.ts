@@ -37,8 +37,8 @@ const membersDe: NetworkMember[] = [
   },
   {
     name: 'Maria Ullmann',
-    role: 'Schauspiel, Theaterpädagogik & Workshops',
-    bio: 'Sozial- und Theaterpädagogin sowie Improvisations-Workshop-Leiterin. Verbindet Schauspiel, angewandte Improvisation und pädagogische Moderation in interaktiven Bühnenformaten, Workshops und Reflexionsräumen.',
+    role: 'Schauspiel, Theaterpädagogik & Dozentin',
+    bio: 'Sozial- und Theaterpädagogin, Dozentin sowie Improvisations-Workshop-Leiterin. Verbindet Schauspiel, angewandte Improvisation und pädagogische Moderation in interaktiven Bühnenformaten, Workshops und Reflexionsräumen.',
     initials: 'MU',
     image: '/images/network/maria.webp',
     imageAlt: 'Porträt von Maria Ullmann',
@@ -105,8 +105,8 @@ const membersEn: NetworkMember[] = [
   },
   {
     name: 'Maria Ullmann',
-    role: 'Acting, Theatre Pedagogy & Workshops',
-    bio: 'Social and theatre educator and improv workshop facilitator. Combines acting, applied improvisation, and facilitation across interactive stage formats, workshops, and reflection spaces.',
+    role: 'Acting, Theatre Pedagogy & Lecturer',
+    bio: 'Social and theatre educator, lecturer, and improv workshop facilitator. Combines acting, applied improvisation, and facilitation across interactive stage formats, workshops, and reflection spaces.',
     initials: 'MU',
     image: '/images/network/maria.webp',
     imageAlt: 'Portrait of Maria Ullmann',
